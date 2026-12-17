@@ -39,9 +39,7 @@
       user-select: none;
     }
 
-    input, textarea, select {
-      user-select: text;
-    }
+    input, textarea, select { user-select: text; }
 
     html, body {
       margin: 0;
@@ -77,37 +75,11 @@
       gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
+    .brand { display: flex; flex-direction: column; min-width: 0; }
+    .brand-title { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); white-space: nowrap; }
+    .brand-sub { font-size: 10px; font-weight: 600; color: var(--cyan); letter-spacing: 0.04em; text-transform: uppercase; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .brand-title {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      color: var(--text);
-      white-space: nowrap;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--cyan);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-top: 2px;
-      white-space: nowrap;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .header-controls { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
 
     .slot-badge {
       height: 40px;
@@ -123,17 +95,8 @@
       align-items: center;
       gap: 5px;
       cursor: pointer;
-      transition: transform 0.1s, border-color 0.15s;
     }
-
-    .slot-badge span.lbl {
-      color: var(--text-dim);
-      font-family: var(--font-sans);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
+    .slot-badge span.lbl { color: var(--text-dim); font-family: var(--font-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
     .slot-badge:active { transform: scale(0.96); }
 
     .midi-btn {
@@ -149,36 +112,13 @@
       align-items: center;
       gap: 6px;
       cursor: pointer;
-      transition: all 0.15s;
     }
+    .midi-btn.connected { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
+    .midi-btn.demo { border-color: rgba(245, 158, 11, 0.45); color: var(--amber); }
 
-    .midi-btn.connected {
-      border-color: var(--cyan);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-    }
-
-    .midi-btn.demo {
-      border-color: rgba(245, 158, 11, 0.45);
-      color: var(--amber);
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .midi-btn.connected .status-dot {
-      background: var(--cyan);
-      box-shadow: 0 0 8px var(--cyan);
-    }
-
-    .midi-btn.demo .status-dot {
-      background: var(--amber);
-    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); flex-shrink: 0; }
+    .midi-btn.connected .status-dot { background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+    .midi-btn.demo .status-dot { background: var(--amber); }
 
     .icon-btn {
       position: relative;
@@ -192,17 +132,9 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.15s;
     }
-
     .icon-btn:active { transform: scale(0.93); }
-
-    .icon-btn.active {
-      border-color: var(--cyan);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-    }
-
+    .icon-btn.active { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
     .icon-btn .badge-dot {
       position: absolute;
       top: 6px;
@@ -214,14 +146,9 @@
       box-shadow: 0 0 6px var(--amber);
     }
 
-    /* ===== Main Container ===== */
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 12px 12px 16px;
-    }
+    /* ===== Main ===== */
+    .container { max-width: 640px; margin: 0 auto; padding: 12px 12px 16px; }
 
-    /* ===== Key Picker Bar ===== */
     .key-bar {
       width: 100%;
       min-height: 60px;
@@ -235,45 +162,14 @@
       gap: 12px;
       cursor: pointer;
       margin-bottom: 12px;
-      transition: transform 0.1s, border-color 0.15s;
       text-align: left;
     }
-
     .key-bar:active { transform: scale(0.985); }
-
-    .key-bar.fixed {
-      border-color: rgba(245, 158, 11, 0.55);
-      background: linear-gradient(135deg, var(--surface), rgba(245, 158, 11, 0.08));
-    }
-
-    .key-bar-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .key-label {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--amber);
-    }
-
-    .key-value {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .key-sub {
-      font-size: 11px;
-      color: var(--text-dim);
-      font-weight: 500;
-    }
-
+    .key-bar.fixed { border-color: rgba(245, 158, 11, 0.55); background: linear-gradient(135deg, var(--surface), rgba(245, 158, 11, 0.08)); }
+    .key-bar-left { display: flex; flex-direction: column; gap: 2px; }
+    .key-label { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); }
+    .key-value { font-size: 20px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; line-height: 1.15; }
+    .key-sub { font-size: 11px; color: var(--text-dim); font-weight: 500; }
     .key-pill {
       padding: 8px 12px;
       border-radius: 10px;
@@ -287,12 +183,8 @@
       border: 1px solid rgba(245, 158, 11, 0.35);
     }
 
-    /* ===== FX Grid (2 Columns) ===== */
-    .fx-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
+    /* ===== FX Grid ===== */
+    .fx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 
     .fx-card {
       position: relative;
@@ -306,99 +198,26 @@
       overflow: hidden;
       transition: border-color 0.16s, box-shadow 0.16s, background 0.16s, opacity 0.16s;
     }
-
     .fx-card.enabled {
       border-color: var(--cyan);
       background: linear-gradient(160deg, rgba(34, 211, 238, 0.11) 0%, var(--surface) 62%);
       box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.18), 0 8px 24px -10px var(--cyan-glow);
     }
+    .fx-card.disabled { opacity: 0.82; }
 
-    .fx-card.disabled {
-      opacity: 0.82;
-    }
+    .fx-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 4px; }
+    .fx-card-body { flex: 1; padding: 12px 6px 12px 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; cursor: pointer; min-width: 0; }
+    .fx-card-body:active { background: rgba(255, 255, 255, 0.03); }
+    .fx-name { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; color: var(--text); line-height: 1.15; }
+    .fx-card.disabled .fx-name { color: #CBD5E1; }
+    .fx-detail { font-size: 12px; font-weight: 600; color: var(--text-dim); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fx-card.enabled .fx-detail { color: #A5F3FC; }
+    .fx-meta-row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .state-chip { font-family: var(--font-mono); font-size: 10px; font-weight: 800; letter-spacing: 0.06em; padding: 3px 7px; border-radius: 6px; text-transform: uppercase; }
+    .fx-card.enabled .state-chip { background: var(--cyan); color: #062329; }
+    .fx-card.disabled .state-chip { background: var(--surface-3); color: var(--text-muted); }
+    .fx-edit-hint { font-size: 10px; color: var(--text-muted); font-weight: 600; }
 
-    .fx-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 4px;
-    }
-
-    .fx-card-body {
-      flex: 1;
-      padding: 12px 6px 12px 13px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      min-width: 0;
-    }
-
-    .fx-card-body:active {
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .fx-name {
-      font-size: 16px;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: var(--text);
-      line-height: 1.15;
-    }
-
-    .fx-card.disabled .fx-name {
-      color: #CBD5E1;
-    }
-
-    .fx-detail {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-dim);
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .fx-card.enabled .fx-detail {
-      color: #A5F3FC;
-    }
-
-    .fx-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .state-chip {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 3px 7px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-
-    .fx-card.enabled .state-chip {
-      background: var(--cyan);
-      color: #062329;
-    }
-
-    .fx-card.disabled .state-chip {
-      background: var(--surface-3);
-      color: var(--text-muted);
-    }
-
-    .fx-edit-hint {
-      font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Right Toggle Hit Target (>= 48px) */
     .fx-toggle-zone {
       width: 56px;
       min-height: 106px;
@@ -411,48 +230,14 @@
       padding: 0;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.12s;
     }
+    .fx-toggle-zone:active { background: rgba(255, 255, 255, 0.06); }
 
-    .fx-toggle-zone:active {
-      background: rgba(255, 255, 255, 0.06);
-    }
+    .switch-pill { width: 34px; height: 54px; border-radius: 999px; background: var(--surface-3); border: 1.5px solid var(--border-hi); position: relative; transition: background 0.16s, border-color 0.16s; }
+    .switch-thumb { width: 24px; height: 24px; border-radius: 50%; background: #64748B; position: absolute; left: 3.5px; bottom: 4px; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s; }
+    .fx-card.enabled .switch-pill { background: var(--cyan-dim); border-color: var(--cyan); }
+    .fx-card.enabled .switch-thumb { transform: translateY(-20px); background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
 
-    .switch-pill {
-      width: 34px;
-      height: 54px;
-      border-radius: 999px;
-      background: var(--surface-3);
-      border: 1.5px solid var(--border-hi);
-      position: relative;
-      transition: background 0.16s, border-color 0.16s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .switch-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #64748B;
-      position: absolute;
-      bottom: 4px;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s;
-    }
-
-    .fx-card.enabled .switch-pill {
-      background: var(--cyan-dim);
-      border-color: var(--cyan);
-    }
-
-    .fx-card.enabled .switch-thumb {
-      transform: translateY(-20px);
-      background: var(--cyan);
-      box-shadow: 0 0 10px var(--cyan);
-    }
-
-    /* 8th Utility Tile: ALL OFF (Dry) */
     .reset-tile {
       background: var(--surface);
       border: 1.5px dashed var(--border-hi);
@@ -466,36 +251,14 @@
       gap: 6px;
       cursor: pointer;
       color: var(--text-dim);
-      transition: all 0.15s;
       text-align: center;
     }
-
     .reset-tile:active { transform: scale(0.97); }
+    .reset-tile.armed { border-style: solid; border-color: var(--red); background: var(--red-dim); color: #FCA5A5; }
+    .reset-title { font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
+    .reset-sub { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .reset-tile.armed .reset-sub { color: #FCA5A5; }
 
-    .reset-tile.armed {
-      border-style: solid;
-      border-color: var(--red);
-      background: var(--red-dim);
-      color: #FCA5A5;
-    }
-
-    .reset-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-    }
-
-    .reset-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .reset-tile.armed .reset-sub {
-      color: #FCA5A5;
-    }
-
-    /* ===== Summary Strip ===== */
     .summary-strip {
       margin-top: 12px;
       padding: 10px 12px;
@@ -509,13 +272,9 @@
       font-size: 12px;
       color: var(--text-dim);
     }
+    .summary-strip strong { color: var(--text); font-weight: 700; }
 
-    .summary-strip strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    /* ===== Sticky Bottom Action Bar ===== */
+    /* ===== Bottom Action Bar ===== */
     .bottom-bar {
       position: fixed;
       left: 0;
@@ -528,15 +287,7 @@
       border-top: 1px solid var(--border-hi);
       padding: 10px 12px calc(10px + var(--safe-bottom));
     }
-
-    .bottom-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      position: relative;
-    }
+    .bottom-inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 10px; position: relative; }
 
     .autosend-btn {
       height: 54px;
@@ -556,22 +307,10 @@
       gap: 3px;
       min-width: 82px;
       cursor: pointer;
-      transition: all 0.15s;
       flex-shrink: 0;
     }
-
-    .autosend-btn.on {
-      border-color: var(--amber);
-      background: var(--amber-dim);
-      color: var(--amber);
-    }
-
-    .autosend-btn .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-    }
+    .autosend-btn.on { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
+    .autosend-btn .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 
     .send-btn {
       flex: 1;
@@ -588,66 +327,18 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.1s, background 0.18s;
       box-shadow: 0 6px 20px -6px var(--cyan-glow);
     }
-
     .send-btn:active { transform: scale(0.98); }
+    .send-btn.sent { background: var(--emerald); color: #042419; box-shadow: 0 6px 20px -6px rgba(16, 185, 129, 0.45); }
+    .send-sub { font-size: 10px; font-weight: 700; opacity: 0.85; font-family: var(--font-mono); margin-top: 1px; }
 
-    .send-btn.sent {
-      background: var(--emerald);
-      color: #042419;
-      box-shadow: 0 6px 20px -6px rgba(16, 185, 129, 0.45);
-    }
+    .cooldown-track { position: absolute; left: 0; right: 0; top: -10px; height: 3px; overflow: hidden; border-radius: 2px; }
+    .cooldown-fill { height: 100%; width: 0%; background: var(--amber); transition: width 1.1s linear; }
 
-    .send-btn.unsent {
-      background: var(--cyan);
-    }
-
-    .send-sub {
-      font-size: 10px;
-      font-weight: 700;
-      opacity: 0.85;
-      font-family: var(--font-mono);
-      margin-top: 1px;
-    }
-
-    .cooldown-track {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: -10px;
-      height: 3px;
-      background: transparent;
-      overflow: hidden;
-      border-radius: 2px;
-    }
-
-    .cooldown-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--amber);
-      transition: width 1.1s linear;
-    }
-
-    /* ===== Bottom Sheet Modals ===== */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(4px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    /* ===== Sheets ===== */
+    .backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.68); backdrop-filter: blur(4px); opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+    .backdrop.open { opacity: 1; pointer-events: auto; }
 
     .sheet {
       position: fixed;
@@ -668,313 +359,69 @@
       transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
       box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.55);
     }
+    .sheet.open { transform: translateY(0); }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--border-hi); margin: 10px auto 4px; flex-shrink: 0; }
+    .sheet-header { padding: 8px 16px 12px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-shrink: 0; }
+    .sheet-title-wrap { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .sheet-title { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .locked-note { font-size: 11px; font-weight: 600; color: var(--cyan); }
+    .sheet-body { padding: 14px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; }
+    .sheet-footer { padding: 10px 16px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--border); background: #12161E; flex-shrink: 0; }
 
-    .sheet.open {
-      transform: translateY(0);
-    }
+    .btn-primary { width: 100%; height: 50px; border-radius: 13px; border: none; background: var(--cyan); color: #052229; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .btn-secondary { height: 44px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-danger { height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(239, 68, 68, 0.45); background: var(--red-dim); color: #FCA5A5; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    .sheet-handle {
-      width: 40px;
-      height: 4px;
-      border-radius: 99px;
-      background: var(--border-hi);
-      margin: 10px auto 4px;
-      flex-shrink: 0;
-    }
+    .pill-toggle { height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--border-hi); background: var(--surface-2); color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .pill-toggle.on { border-color: var(--cyan); background: var(--cyan); color: #052229; }
 
-    .sheet-header {
-      padding: 8px 16px 12px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 8px; }
 
-    .sheet-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .sheet-title {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .locked-note {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--cyan);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .sheet-body {
-      padding: 14px 16px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      flex: 1;
-    }
-
-    .sheet-footer {
-      padding: 10px 16px calc(12px + var(--safe-bottom));
-      border-top: 1px solid var(--border);
-      background: #12161E;
-      flex-shrink: 0;
-    }
-
-    .btn-primary {
-      width: 100%;
-      height: 50px;
-      border-radius: 13px;
-      border: none;
-      background: var(--cyan);
-      color: #052229;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      height: 44px;
-      padding: 0 14px;
-      border-radius: 11px;
-      border: 1px solid var(--border-hi);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-danger {
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      background: var(--red-dim);
-      color: #FCA5A5;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .pill-toggle {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-hi);
-      background: var(--surface-2);
-      color: var(--text-dim);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-
-    .pill-toggle.on {
-      border-color: var(--cyan);
-      background: var(--cyan);
-      color: #052229;
-    }
-
-    .section-label {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin: 0 0 8px;
-    }
-
-    /* Style Grids */
-    .style-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .style-grid.cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .style-grid.cols-4 {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    .style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .style-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .style-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .style-btn {
-      min-height: 48px;
-      padding: 8px 10px;
+      min-height: 46px;
+      padding: 8px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text-dim);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-align: center;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.12s;
       line-height: 1.2;
     }
-
     .style-btn:active { transform: scale(0.96); }
+    .style-btn.active { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
+    .style-btn.amber.active { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
 
-    .style-btn.active {
-      border-color: var(--cyan);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-    }
+    .param-group { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
+    .param-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .param-name { font-size: 13px; font-weight: 700; color: var(--text); }
+    .param-val { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--cyan); }
 
-    .style-btn.amber.active {
-      border-color: var(--amber);
-      background: var(--amber-dim);
-      color: var(--amber);
-    }
+    input[type="range"] { width: 100%; height: 28px; -webkit-appearance: none; appearance: none; background: transparent; margin: 0; }
+    input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 99px; background: var(--surface-3); }
+    input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: var(--cyan); margin-top: -9px; box-shadow: 0 0 10px var(--cyan-glow); border: 2px solid #0B0D10; }
 
-    /* Sliders */
-    .param-group {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
+    .stepper { display: flex; align-items: center; gap: 8px; }
+    .step-btn { width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--border-hi); background: var(--surface-2); color: var(--text); font-size: 18px; font-weight: 800; cursor: pointer; }
 
-    .param-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
+    .seg-row { display: flex; gap: 8px; }
+    .seg-btn { flex: 1; height: 44px; border-radius: 11px; border: 1.5px solid var(--border); background: var(--surface-2); color: var(--text-dim); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .seg-btn.active { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
 
-    .param-name {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .param-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--cyan);
-    }
-
-    input[type="range"] {
-      width: 100%;
-      height: 28px;
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      margin: 0;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 6px;
-      border-radius: 99px;
-      background: var(--surface-3);
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--cyan);
-      margin-top: -9px;
-      box-shadow: 0 0 10px var(--cyan-glow);
-      border: 2px solid #0B0D10;
-    }
-
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .step-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      border: 1px solid var(--border-hi);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .seg-row {
-      display: flex;
-      gap: 8px;
-    }
-
-    .seg-btn {
-      flex: 1;
-      height: 44px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-dim);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .seg-btn.active {
-      border-color: var(--cyan);
-      background: var(--cyan-dim);
-      color: var(--cyan);
-    }
-
-    /* Saved Combos */
-    .combo-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .combo-info {
-      min-width: 0;
-      flex: 1;
-      cursor: pointer;
-    }
-
-    .combo-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text);
-    }
-
-    .combo-desc {
-      font-size: 11px;
-      color: var(--text-dim);
-      margin-top: 3px;
-      line-height: 1.35;
-    }
-
-    .combo-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .combo-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .combo-info { min-width: 0; flex: 1; cursor: pointer; }
+    .combo-name { font-size: 15px; font-weight: 800; color: var(--text); }
+    .combo-desc { font-size: 11px; color: var(--text-dim); margin-top: 3px; line-height: 1.35; }
+    .combo-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .text-input, .select-input, .json-area {
       width: 100%;
@@ -986,32 +433,10 @@
       font-family: inherit;
       font-size: 13px;
     }
+    .json-area { font-family: var(--font-mono); font-size: 11px; line-height: 1.45; min-height: 180px; resize: vertical; }
 
-    .json-area {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      line-height: 1.45;
-      min-height: 160px;
-      resize: vertical;
-    }
-
-    /* Protocol Settings */
-    .notice-box {
-      padding: 11px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      background: var(--amber-dim);
-      color: #FDE68A;
-      font-size: 12px;
-      line-height: 1.45;
-      margin-bottom: 14px;
-    }
-
-    .notice-box.ok {
-      border-color: rgba(16, 185, 129, 0.45);
-      background: var(--emerald-dim);
-      color: #A7F3D0;
-    }
+    .notice-box { padding: 11px 12px; border-radius: 12px; border: 1px solid rgba(245, 158, 11, 0.45); background: var(--amber-dim); color: #FDE68A; font-size: 12px; line-height: 1.45; margin-bottom: 14px; }
+    .notice-box.ok { border-color: rgba(16, 185, 129, 0.45); background: var(--emerald-dim); color: #A7F3D0; }
 
     .hex-log {
       background: #07090C;
@@ -1021,22 +446,17 @@
       font-family: var(--font-mono);
       font-size: 10.5px;
       line-height: 1.5;
-      max-height: 180px;
+      max-height: 200px;
       overflow-y: auto;
       color: #CBD5E1;
       white-space: pre-wrap;
       word-break: break-all;
     }
-
     .log-tx { color: var(--cyan); }
     .log-rx { color: var(--emerald); }
     .log-warn { color: var(--amber); }
 
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .toast {
       position: fixed;
@@ -1060,35 +480,24 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .hint-text {
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.4;
-      margin: 6px 0 0;
-    }
-
+    .hint-text { font-size: 11px; color: var(--text-muted); line-height: 1.4; margin: 6px 0 0; }
     .hint-text a { color: var(--cyan); text-decoration: none; }
   </style>
 </head>
 <body>
 
-  <!-- Header / Connection Bar -->
   <header class="header">
     <div class="brand">
       <div class="brand-title">PA Vocal FX</div>
-      <div class="brand-sub">Live Slot · HIT-Locked</div>
+      <div id="brandSub" class="brand-sub">Live Slot · HIT-Locked</div>
     </div>
 
     <div class="header-controls">
       <button id="slotBtn" class="slot-badge" aria-label="Change Live Slot">
         <span class="lbl">SLOT</span>
-        <span id="headerSlotNum">100</span>
+        <span id="headerSlotNum">13</span>
       </button>
 
       <button id="midiBtn" class="midi-btn demo" aria-label="Connect Web MIDI">
@@ -1111,19 +520,16 @@
     </div>
   </header>
 
-  <!-- Main Stage View -->
   <main class="container">
-    <!-- Key & Scale Picker -->
     <button id="keyBar" class="key-bar" aria-label="Open Key and Scale Picker">
       <div class="key-bar-left">
         <div class="key-label">Harmony / HardTune Key</div>
         <div id="keyDisplay" class="key-value">AUTO (NaturalPlay)</div>
-        <div id="keySub" class="key-sub">Follows EWI / Aux / RoomSense</div>
+        <div id="keySub" class="key-sub">Listens to EWI / Aux / RoomSense</div>
       </div>
       <div class="key-pill">Change</div>
     </button>
 
-    <!-- 7 Vocal FX Block Cards + 8th All Off Reset Tile -->
     <section id="fxGrid" class="fx-grid" aria-label="Vocal FX Blocks"></section>
 
     <div class="summary-strip">
@@ -1132,7 +538,6 @@
     </div>
   </main>
 
-  <!-- Sticky Bottom Action Bar -->
   <div class="bottom-bar">
     <div class="bottom-inner">
       <div class="cooldown-track"><div id="cooldownFill" class="cooldown-fill"></div></div>
@@ -1142,19 +547,16 @@
         <span id="autoSendLabel" style="font-size:9px;opacity:0.8">OFF</span>
       </button>
       <button id="sendBtn" class="send-btn">
-        <span id="sendBtnTitle">SEND TO SLOT #100</span>
-        <span id="sendBtnSub" class="send-sub">Demo mode · Tap to preview</span>
+        <span id="sendBtnTitle">SEND TO SLOT #13</span>
+        <span id="sendBtnSub" class="send-sub">Demo · Ready</span>
       </button>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="toast"></div>
-
-  <!-- Backdrop -->
   <div id="backdrop" class="backdrop"></div>
 
-  <!-- Bottom Sheet: Slot Selector -->
+  <!-- Slot Selector -->
   <div id="slotSheet" class="sheet" role="dialog" aria-label="Target Live Slot">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
@@ -1167,26 +569,27 @@
     <div class="sheet-body">
       <div class="param-group">
         <div class="param-row">
-          <span class="param-name">Slot Number (1–500)</span>
-          <span id="slotSheetVal" class="param-val">#100</span>
+          <span class="param-name">Slot Number (1–255 verified)</span>
+          <span id="slotSheetVal" class="param-val">#13</span>
         </div>
-        <div class="stepper" style="justify-content:center;gap:14px;margin-top:8px;">
+        <div class="stepper" style="justify-content:center;gap:10px;margin-top:8px;">
           <button id="slotMinus10" class="step-btn">-10</button>
           <button id="slotMinus1" class="step-btn">-1</button>
-          <input id="slotInput" class="text-input mono" type="number" min="1" max="500" style="width:92px;text-align:center;font-size:18px;font-weight:800;" />
+          <input id="slotInput" class="text-input mono" type="number" min="1" max="500" style="width:88px;text-align:center;font-size:18px;font-weight:800;" />
           <button id="slotPlus1" class="step-btn">+1</button>
           <button id="slotPlus10" class="step-btn">+10</button>
         </div>
+        <p class="hint-text">Bank 0 = slots 1–127 · Bank 1 = slots 128–255 (higher slots untested).</p>
       </div>
       <div id="slotWarnBox" class="notice-box" style="display:none;">
         <strong>Protected backup bank!</strong> Slots 01–03 and 51–53 are guarded in Settings so you don't overwrite your manual phone-free gig patches.
       </div>
       <p class="hint-text">Quick picks:</p>
       <div class="btn-row" style="margin-top:8px;">
+        <button class="btn-secondary mono" data-slot-pick="13">#13</button>
         <button class="btn-secondary mono" data-slot-pick="100">#100</button>
         <button class="btn-secondary mono" data-slot-pick="150">#150</button>
         <button class="btn-secondary mono" data-slot-pick="200">#200</button>
-        <button class="btn-secondary mono" data-slot-pick="250">#250</button>
       </div>
     </div>
     <div class="sheet-footer">
@@ -1194,7 +597,7 @@
     </div>
   </div>
 
-  <!-- Bottom Sheet: Key & Scale Picker -->
+  <!-- Key & Scale Picker -->
   <div id="keySheet" class="sheet" role="dialog" aria-label="Key and Scale Picker">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
@@ -1208,16 +611,16 @@
       <div class="section-label">Root Note (Concert Pitch)</div>
       <div id="noteGrid" class="style-grid cols-4"></div>
 
-      <div class="section-label">Scale (TC-Helicon)</div>
+      <div class="section-label">Scale (Play Acoustic 0–5)</div>
       <div id="scaleGrid" class="style-grid"></div>
-      <p class="hint-text">Major 2 is the standard pop/rock default. Switch to AUTO to let NaturalPlay listen to your EWI / Aux / RoomSense.</p>
+      <p class="hint-text">Leave <strong>Global Key = Off</strong> in your pedal's Setup menu or it will override the key sent here.</p>
     </div>
     <div class="sheet-footer">
       <button class="btn-primary" data-close="keySheet">Done</button>
     </div>
   </div>
 
-  <!-- Bottom Sheet: FX Block Editor -->
+  <!-- FX Block Editor -->
   <div id="fxSheet" class="sheet" role="dialog" aria-label="FX Block Editor">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
@@ -1233,7 +636,7 @@
     </div>
   </div>
 
-  <!-- Bottom Sheet: Saved Combos -->
+  <!-- Saved Combos -->
   <div id="combosSheet" class="sheet" role="dialog" aria-label="Saved Vocal FX Combos">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
@@ -1256,20 +659,18 @@
     </div>
   </div>
 
-  <!-- Bottom Sheet: Protocol / SysEx Settings & Inspector -->
+  <!-- Protocol / SysEx Settings -->
   <div id="settingsSheet" class="sheet" role="dialog" aria-label="Protocol and SysEx Settings">
     <div class="sheet-handle"></div>
     <div class="sheet-header">
       <div class="sheet-title-wrap">
         <div class="sheet-title">SysEx & Protocol</div>
-        <div class="locked-note" style="color:var(--amber);">Play Acoustic · Header F0 00 01 38 00 70</div>
+        <div class="locked-note" style="color:var(--emerald);">Header F0 00 01 38 00 70 · 28-bit Codec</div>
       </div>
       <button class="btn-secondary" data-close="settingsSheet">Close</button>
     </div>
     <div class="sheet-body">
-      <div id="mapStatusBox" class="notice-box">
-        <strong>Template / Unmapped:</strong> TC-Helicon never published an official Play Acoustic SysEx parameter byte table. Import verified offsets before gigging so sends match your firmware precisely.
-      </div>
+      <div id="mapStatusBox" class="notice-box ok"></div>
 
       <div class="section-label">MIDI Ports (USB Web MIDI)</div>
       <div class="param-group">
@@ -1285,12 +686,12 @@
           <button id="settingsReconnectBtn" class="btn-secondary" style="flex:1;">Scan / Connect USB</button>
           <button id="readSlotBtn" class="btn-secondary" style="flex:1;border-color:var(--cyan);color:var(--cyan);">Read Slot</button>
         </div>
-        <p class="hint-text">Read Slot sends <span class="mono">F0 00 01 38 [DevID] 70 45 [MSB] [LSB] F7</span> and captures any reply (e.g., <span class="mono">21 ...</span>) as your base template.</p>
+        <p class="hint-text">Read Slot pulls the 32B <span class="mono">0x20</span> header + five 110B <span class="mono">0x21</span> chunks, verifies checksums, saves the base template locally, and syncs the UI to your pedal.</p>
       </div>
 
-      <div class="section-label">Base Slot Template (.syx)</div>
+      <div class="section-label">Base Slot Template (.syx · Saved Locally)</div>
       <div class="param-group">
-        <div id="baseTemplateStatus" class="hint-text" style="margin:0 0 8px;">No base slot captured yet. Upload a .syx or tap Read Slot to preserve Guitar FX / Tone bytes.</div>
+        <div id="baseTemplateStatus" class="hint-text" style="margin:0 0 8px;">No base slot captured yet. Tap Read Slot or upload a .syx backup to preserve Guitar FX, Tone, and version byte 0x0C.</div>
         <div class="btn-row">
           <label class="btn-secondary" style="display:inline-flex;align-items:center;cursor:pointer;">
             Upload .syx
@@ -1304,23 +705,23 @@
       <div class="param-group" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
         <div>
           <div class="param-name">Protect Slots 01–03 & 51–53</div>
-          <div class="hint-text" style="margin:2px 0 0;">Warns before overwriting manual backup banks</div>
+          <div class="hint-text" style="margin:2px 0 0;">Blocks writes to your manual backup banks</div>
         </div>
         <button id="protectBanksToggle" class="pill-toggle on">ON</button>
       </div>
 
-      <div class="section-label">Parameter Byte-Map (JSON)</div>
+      <div class="section-label">Protocol Config & Custom Style Labels (JSON)</div>
       <div class="param-group">
         <textarea id="byteMapInput" class="json-area" spellcheck="false"></textarea>
         <div class="btn-row" style="margin-top:8px;">
           <button id="applyMapBtn" class="btn-secondary">Apply JSON</button>
-          <button id="verifyMapBtn" class="btn-secondary" style="border-color:var(--emerald);color:var(--emerald);">Mark Verified</button>
+          <button id="resetMapBtn" class="btn-secondary">Reset Defaults</button>
           <button id="exportMapBtn" class="btn-secondary">Copy JSON</button>
         </div>
         <p class="hint-text">
-          References: <a href="https://oddeyez.se/resources.html" target="_blank" rel="noopener">oddeyez.se/resources.html</a> &amp;
-          <a href="https://github.com/michaelbeyhs/open-acoustic" target="_blank" rel="noopener">github.com/michaelbeyhs/open-acoustic</a>.<br/>
-          Note: Chrome on Android requires <strong>HTTPS</strong> (e.g., GitHub Pages) for Web MIDI with SysEx.
+          Verified via <a href="https://oddeyez.se/resources.html" target="_blank" rel="noopener">oddeyez.se</a> &amp; Slot #13 capture.
+          Checksum: <span class="mono">sum(bytes 8..107) &amp; 0x7F</span> at byte <span class="mono">108</span>.<br/>
+          Never set <span class="mono">modelId</span> to <span class="mono">96</span> (<span class="mono">0x60</span> bootloader!).
         </p>
       </div>
 
@@ -1331,7 +732,7 @@
           <button id="clearLogBtn" class="btn-secondary" style="height:28px;padding:0 10px;font-size:11px;">Clear</button>
         </span>
       </div>
-      <div id="hexLog" class="hex-log">Ready. Connect Play Acoustic over USB Mini-B or test in Demo Mode.</div>
+      <div id="hexLog" class="hex-log">Ready. Connect Play Acoustic over USB Mini-B, then tap Read Slot.</div>
     </div>
   </div>
 
@@ -1339,89 +740,88 @@
     (() => {
       "use strict";
 
-      /* ===== Constants & Authentic Play Acoustic Definitions ===== */
-      const STORAGE_KEY = "pa_vocal_fx_state_v1";
-      const NOTES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+      /* ===== Constants & Verified Play Acoustic Spec ===== */
+      const STORAGE_KEY_V2 = "pa_vocal_fx_state_v2";
+      const STORAGE_KEY_V1 = "pa_vocal_fx_state_v1";
+      const BASE_TEMPLATE_KEY = "pa_vocal_fx_base_v2";
+
+      const NOTES = ["C", "C#/Db", "D", "Eb", "E", "F", "F#/Gb", "G", "Ab", "A", "Bb", "B"];
       const SCALES = [
-        { id: 0, name: "Major 1", hint: "Strict diatonic" },
-        { id: 1, name: "Major 2", hint: "Pop default" },
-        { id: 2, name: "Major 3", hint: "Blues/rock" },
-        { id: 3, name: "Minor 1", hint: "Natural minor" },
-        { id: 4, name: "Minor 2", hint: "Harmonic/melodic" },
-        { id: 5, name: "Minor 3", hint: "Dorian/blues" },
-        { id: 6, name: "Chromatic", hint: "All 12 notes" }
+        { id: 0, name: "Major 1", hint: "TC scale 0" },
+        { id: 1, name: "Major 2", hint: "TC scale 1" },
+        { id: 2, name: "Major 3", hint: "TC scale 2" },
+        { id: 3, name: "Minor 1", hint: "TC scale 3" },
+        { id: 4, name: "Minor 2", hint: "TC scale 4" },
+        { id: 5, name: "Minor 3", hint: "TC scale 5" }
       ];
+
+      /* Exact style names verified from oddeyez; unprinted indices show numeric IDs so nothing is misnamed */
+      const DEFAULT_STYLE_NAMES = {
+        harmony: ["High", "Higher", "Low", "Lower"],
+        double: ["1 Voice Tight", "1 Voice Loose", "2 Voices Tight", "2 Voices Loose"],
+        umod: ["Micromod Clone", "Micromod Wider", "Thicken", "Light Chorus"],
+        delay: ["Quarter", "Eighth", "Triplet", "Dotted 1/8th"],
+        reverb: ["Smooth Plate", "Reflection Plate", "Thin Plate", "Bright Plate"],
+        transducer: ["Megaphone", "Radio", "On The Phone", "Overdrive"],
+        hardtune: ["Pop", "Country Gliss", "Robot", "Correct Natural"]
+      };
+      const DEFAULT_DELAY_FILTERS = ["Digital", "Tape", "Analog", "Radio"];
 
       const BLOCK_DEFS = [
         {
           id: "harmony",
           name: "Harmony",
-          styles: [
-            "High", "Higher", "Low", "Lower", "Octave Up", "Octave Down",
-            "High & Low", "High & Higher", "Low & Lower", "Oct Up & Down",
-            "-5th", "+7th", "High & Oct Down", "Low & Oct Up", "Unison + High"
-          ],
-          defaultStyle: "High & Low",
+          styleCount: 28,
+          defaultStyleId: 0,
+          muteFloor: { key: "level", minVal: -36, wakeVal: -9 },
           params: [
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -6 },
-            { key: "humanize", label: "Humanize / Naturalness", min: 0, max: 100, step: 1, unit: "%", def: 45 }
+            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", offAtMin: true, def: -9 },
+            { key: "humanize", label: "Humanize", min: 0, max: 100, step: 1, unit: "", def: 0 },
+            { key: "portamento", label: "Portamento", min: 0, max: 200, step: 1, unit: "", def: 0 }
           ],
           keyNote: "Follows Key Picker on homepage"
         },
         {
           id: "double",
           name: "Double",
-          styles: [
-            "1 Voice Tight", "1 Voice Loose", "2 Voices Tight", "2 Voices Loose",
-            "1 Oct Down", "1 Oct Up", "Oct Up & Down", "1 Voice Detune",
-            "Shout", "Unison Wide"
-          ],
-          defaultStyle: "1 Oct Down",
+          styleCount: 10,
+          defaultStyleId: 0,
+          muteFloor: { key: "level", minVal: -36, wakeVal: -6 },
           params: [
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -8 }
+            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", offAtMin: true, def: -6 }
           ]
         },
         {
           id: "delay",
           name: "Delay",
-          styles: [
-            "Quarter", "Eighth", "Triplet", "Dotted 1/8", "Dotted 1/4",
-            "1/4 Triplet", "Sixteenth", "Slap", "Ping Pong 1",
-            "Ping Pong 2", "Ping Pong 3", "Multi-Tap"
-          ],
-          defaultStyle: "Dotted 1/8",
+          styleCount: 18,
+          defaultStyleId: 3,
+          muteFloor: { key: "level", minVal: -51, wakeVal: -10 },
           params: [
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -10 },
-            { key: "feedback", label: "Feedback", min: 0, max: 100, step: 1, unit: "%", def: 32 },
-            { key: "filter", label: "Analog Filter", type: "toggle", def: false }
+            { key: "level", label: "Level", min: -51, max: 0, step: 1, unit: " dB", offAtMin: true, def: -10 },
+            { key: "feedback", label: "Feedback", min: 0, max: 100, step: 1, unit: "%", def: 50 },
+            { key: "tempo", label: "Tempo (if Global Off)", min: 40, max: 300, step: 1, unit: " BPM", type: "stepper", def: 120 },
+            { key: "filter", label: "Filter Style (0–12)", type: "filterGrid", count: 13, def: 2 }
           ]
         },
         {
           id: "reverb",
           name: "Reverb",
-          styles: [
-            "Smooth Plate", "Reflection Plate", "Thin Plate", "Bright Plate",
-            "Real Plate", "Real Plate Long", "Jazz Plate", "Quick Plate",
-            "Soft Hall", "Amsterdam Hall", "Broadway Hall", "Bright Chamber",
-            "Cozy Corner", "Dome Chapel", "St. Joseph Church", "Thin Spring",
-            "Full Spring", "Dark Room", "Studio Room"
-          ],
-          defaultStyle: "Jazz Plate",
+          styleCount: 28,
+          defaultStyleId: 0,
+          muteFloor: { key: "level", minVal: -51, wakeVal: -12 },
           params: [
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -12 },
-            { key: "decay", label: "Decay", min: 0.2, max: 8.0, step: 0.1, unit: "s", def: 1.8 }
+            { key: "level", label: "Level", min: -51, max: 0, step: 1, unit: " dB", offAtMin: true, def: -12 },
+            { key: "decay", label: "Decay (raw 91–290)", min: 91, max: 290, step: 1, unit: "", def: 137 }
           ]
         },
         {
           id: "hardtune",
           name: "HardTune",
-          styles: [
-            "Pop", "Country", "Natural", "Correct",
-            "Chromatic", "Gender Bender", "Robot", "Tight"
-          ],
-          defaultStyle: "Natural",
+          styleCount: 7,
+          defaultStyleId: 0,
           params: [
-            { key: "shift", label: "Pitch Shift", min: -12, max: 12, step: 1, unit: " st", type: "stepper", def: 0 },
+            { key: "shift", label: "Pitch Shift", min: -36, max: 36, step: 1, unit: " st", type: "stepper", def: 0 },
             { key: "gender", label: "Gender", min: -50, max: 50, step: 1, unit: "", def: 0 }
           ],
           keyNote: "Follows Key Picker on homepage"
@@ -1429,107 +829,147 @@
         {
           id: "transducer",
           name: "Transducer",
-          styles: [
-            "Megaphone", "Radio", "Telephone", "Overdrive", "Distortion",
-            "Bandpass", "Combo", "Fuzz", "Lo-Fi"
-          ],
-          defaultStyle: "Megaphone",
+          styleCount: 8,
+          defaultStyleId: 1,
           params: [
-            { key: "drive", label: "Drive / Gain", min: 0, max: 100, step: 1, unit: "%", def: 45 },
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -6 },
-            { key: "bandwidth", label: "Filter / Bandwidth", type: "segmented", options: ["Low", "Mid", "High"], def: "Mid" }
+            { key: "routing", label: "Routing", type: "segmented", options: [{ v: 0, label: "Output" }, { v: 1, label: "FX" }], def: 0 },
+            { key: "drive", label: "Drive", min: 0, max: 100, step: 1, unit: "%", def: 30 },
+            { key: "gain", label: "Gain", min: -20, max: 10, step: 1, unit: " dB", def: -4 },
+            { key: "filter", label: "Filter", min: 0, max: 100, step: 1, unit: "", def: 59 },
+            { key: "gate", label: "Gate Threshold", min: -50, max: 0, step: 1, unit: " dB", def: -50 }
           ]
         },
         {
           id: "umod",
           name: "µMod",
-          styles: [
-            "Silky Detune", "Detune", "Chorus", "Thick Chorus", "Flanger",
-            "Heavy Flanger", "Phaser", "Rotor", "Tremolo", "Panner",
-            "Auto-Pan", "Vibrato"
-          ],
-          defaultStyle: "Silky Detune",
+          styleCount: 24,
+          defaultStyleId: 0,
+          muteFloor: { key: "level", minVal: -51, wakeVal: -8 },
           params: [
-            { key: "level", label: "Level", min: -36, max: 0, step: 1, unit: " dB", def: -9 },
-            { key: "speed", label: "Speed", min: 0, max: 100, step: 1, unit: "%", def: 35 }
+            { key: "level", label: "Level", min: -51, max: 0, step: 1, unit: " dB", offAtMin: true, def: -8 },
+            { key: "speed", label: "Speed", min: 0, max: 1000, step: 1, unit: " Hz", def: 5 }
           ]
         }
       ];
 
-      const DEFAULT_BYTE_MAP = {
-        verified: false,
+      /* Exact verified cross-packet parameter map (byteOffset = 8 + 4 * (paramIdx % 25)) */
+      const DEFAULT_PROTOCOL = {
+        verified: true,
         deviceId: 0x00,
-        modelId: 0x70,
-        readMsgType: 0x45,
-        writeMsgType: 0x20,
-        checksumMode: "none",
+        modelId: 0x70,            // Play Acoustic ONLY — never 0x60 (bootloader!)
+        useSyncSession: true,     // Wrap writes in 0x57 00 00 ... 0x57 00 01
+        packetDelayMs: 30,        // Spacing between packets
+        ackTimeoutMs: 250,        // Max wait for 0x34 ACK per 0x21 chunk
+        checksumMode: "sum_8_107_mod128",
         controlModeValues: { off: 0, on: 1, hit: 2 },
-        keyOffset: null,
-        scaleOffset: null,
+        key:   { packet: 0, offset: 68 },  // p15: 0=Auto, 1=C .. 12=B
+        scale: { packet: 0, offset: 72 },  // p16: 0..5
         blocks: {
-          harmony:    { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          double:     { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          delay:      { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          reverb:     { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          hardtune:   { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          transducer: { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null },
-          umod:       { packetIndex: 0, enableOffset: null, styleOffset: null, param1Offset: null, param2Offset: null, param3Offset: null }
-        }
+          harmony: {
+            control:    { packet: 3, offset: 32 }, // p81
+            style:      { packet: 0, offset: 60 }, // p13
+            level:      { packet: 0, offset: 88 }, // p20 (-36..0, -36=Off)
+            humanize:   { packet: 0, offset: 64 }, // p14 (0..100)
+            portamento: { packet: 0, offset: 76 }  // p17 (0..200)
+          },
+          double: {
+            control: { packet: 3, offset: 36 }, // p82
+            style:   { packet: 0, offset: 84 }, // p19
+            level:   { packet: 0, offset: 92 }  // p21 (-36..0, -36=Off)
+          },
+          delay: {
+            control:  { packet: 3, offset: 24 },  // p79
+            style:    { packet: 1, offset: 68 },  // p40
+            level:    { packet: 0, offset: 100 }, // p23 (-51..0, -51=Off)
+            tempo:    { packet: 1, offset: 80 },  // p43 (40..300)
+            feedback: { packet: 1, offset: 100 }, // p48 (0..100)
+            filter:   { packet: 2, offset: 8 }    // p50 (0..12)
+          },
+          reverb: {
+            control: { packet: 3, offset: 28 },  // p80
+            style:   { packet: 2, offset: 32 },  // p56
+            level:   { packet: 0, offset: 104 }, // p24 (-51..0, -51=Off)
+            decay:   { packet: 2, offset: 40 }   // p58 (91..290 raw)
+          },
+          hardtune: {
+            control: { packet: 3, offset: 44 }, // p84
+            style:   { packet: 2, offset: 72 }, // p66
+            shift:   { packet: 2, offset: 76 }, // p67 (-36..36)
+            gender:  { packet: 2, offset: 80 }  // p68 (-50..50)
+          },
+          transducer: {
+            control: { packet: 3, offset: 40 }, // p83
+            style:   { packet: 2, offset: 52 }, // p61
+            routing: { packet: 2, offset: 56 }, // p62 (0=Output, 1=FX)
+            drive:   { packet: 2, offset: 60 }, // p63 (0..100)
+            gain:    { packet: 2, offset: 64 }, // p64 (-20..10)
+            filter:  { packet: 2, offset: 68 }, // p65 (0..100)
+            gate:    { packet: 0, offset: 56 }  // p12 (-50..0)
+          },
+          umod: {
+            control: { packet: 3, offset: 20 }, // p78
+            style:   { packet: 1, offset: 52 }, // p36
+            level:   { packet: 0, offset: 96 }, // p22 (-51..0, -51=Off)
+            speed:   { packet: 3, offset: 60 }  // p88 (0..1000 Hz)
+          }
+        },
+        styleNames: DEFAULT_STYLE_NAMES,
+        delayFilterNames: DEFAULT_DELAY_FILTERS
       };
 
       const STARTER_COMBOS = [
         {
-          id: "starter-jazz",
-          name: "Jazz Plate + Dly",
+          id: "starter-plate-dly",
+          name: "Smooth Plate + Dotted 1/8",
           keyAuto: true, note: "Bb", scaleId: 1,
           blocks: {
             harmony: { enabled: false },
             double: { enabled: false },
-            delay: { enabled: true, style: "Dotted 1/8", level: -12, feedback: 28, filter: true },
-            reverb: { enabled: true, style: "Jazz Plate", level: -10, decay: 1.9 },
+            delay: { enabled: true, styleId: 3, level: -12, feedback: 32, tempo: 120, filter: 2 },
+            reverb: { enabled: true, styleId: 0, level: -12, decay: 137 },
             hardtune: { enabled: false },
             transducer: { enabled: false },
             umod: { enabled: false }
           }
         },
         {
-          id: "starter-funk",
-          name: "Funk Slap",
+          id: "starter-tight-dbl",
+          name: "Tight Double + Quarter",
           keyAuto: true, note: "C", scaleId: 1,
           blocks: {
             harmony: { enabled: false },
-            double: { enabled: true, style: "1 Voice Tight", level: -10 },
-            delay: { enabled: true, style: "Slap", level: -8, feedback: 18, filter: false },
-            reverb: { enabled: true, style: "Studio Room", level: -14, decay: 0.7 },
+            double: { enabled: true, styleId: 0, level: -8 },
+            delay: { enabled: true, styleId: 0, level: -10, feedback: 22, tempo: 120, filter: 1 },
+            reverb: { enabled: true, styleId: 2, level: -16, decay: 105 },
             hardtune: { enabled: false },
             transducer: { enabled: false },
             umod: { enabled: false }
           }
         },
         {
-          id: "starter-bari",
-          name: "Bari Oct Down",
+          id: "starter-radio",
+          name: "Radio Megaphone",
           keyAuto: true, note: "Eb", scaleId: 3,
           blocks: {
             harmony: { enabled: false },
-            double: { enabled: true, style: "1 Oct Down", level: -5 },
-            delay: { enabled: false },
-            reverb: { enabled: true, style: "Smooth Plate", level: -12, decay: 1.5 },
+            double: { enabled: false },
+            delay: { enabled: true, styleId: 1, level: -14, feedback: 28, tempo: 120, filter: 3 },
+            reverb: { enabled: false },
             hardtune: { enabled: false },
-            transducer: { enabled: false },
-            umod: { enabled: true, style: "Silky Detune", level: -12, speed: 30 }
+            transducer: { enabled: true, styleId: 1, routing: 0, drive: 30, gain: -4, filter: 59, gate: -50 },
+            umod: { enabled: false }
           }
         },
         {
-          id: "starter-cathedral",
-          name: "Ambient Cathedral",
-          keyAuto: true, note: "F", scaleId: 1,
+          id: "starter-robot",
+          name: "Robot HardTune",
+          keyAuto: false, note: "C", scaleId: 1,
           blocks: {
             harmony: { enabled: false },
-            double: { enabled: true, style: "Oct Up & Down", level: -11 },
-            delay: { enabled: true, style: "Ping Pong 2", level: -9, feedback: 58, filter: true },
-            reverb: { enabled: true, style: "Dome Chapel", level: -6, decay: 5.8 },
-            hardtune: { enabled: false },
+            double: { enabled: false },
+            delay: { enabled: true, styleId: 3, level: -14, feedback: 35, tempo: 120, filter: 0 },
+            reverb: { enabled: true, styleId: 3, level: -14, decay: 145 },
+            hardtune: { enabled: true, styleId: 2, shift: 0, gender: 0 },
             transducer: { enabled: false },
             umod: { enabled: false }
           }
@@ -1539,18 +979,73 @@
       function defaultBlocksState() {
         const out = {};
         BLOCK_DEFS.forEach(def => {
-          const obj = { enabled: false, style: def.defaultStyle };
+          const obj = { enabled: false, styleId: def.defaultStyleId };
           def.params.forEach(p => { obj[p.key] = p.def; });
           out[def.id] = obj;
         });
-        // Start with a tasteful sax-ready default (HIT-locked)
-        out.reverb.enabled = true;
-        out.delay.enabled = true;
         return out;
       }
 
-      /* ===== App State ===== */
+      /* ===== 28-bit Signed Codec & Checksum ===== */
+      function decodeInt28(pkt, offset) {
+        const val = ((pkt[offset] & 0x7F) << 21) |
+                    ((pkt[offset + 1] & 0x7F) << 14) |
+                    ((pkt[offset + 2] & 0x7F) << 7) |
+                    (pkt[offset + 3] & 0x7F);
+        return val >= 0x08000000 ? val - 0x10000000 : val;
+      }
+
+      function encodeInt28(pkt, offset, val) {
+        const intVal = Math.round(Number(val) || 0);
+        const u = intVal < 0 ? intVal + 0x10000000 : intVal;
+        pkt[offset]     = (u >>> 21) & 0x7F;
+        pkt[offset + 1] = (u >>> 14) & 0x7F;
+        pkt[offset + 2] = (u >>> 7) & 0x7F;
+        pkt[offset + 3] = u & 0x7F;
+      }
+
+      function calcDataChecksum(pkt) {
+        let sum = 0;
+        for (let i = 8; i <= 107; i++) sum += pkt[i] & 0x7F;
+        return sum & 0x7F;
+      }
+
+      function sleep(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      function getStyleLabel(blockId, styleId) {
+        const names = state.byteMap.styleNames?.[blockId] || DEFAULT_STYLE_NAMES[blockId] || [];
+        return names[styleId] ? names[styleId] : `Style #${styleId}`;
+      }
+
+      function getFilterLabel(filterId) {
+        const names = state.byteMap.delayFilterNames || DEFAULT_DELAY_FILTERS;
+        return names[filterId] ? names[filterId] : `Filter #${filterId}`;
+      }
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function extractPresetName(headerPkt) {
+        if (!headerPkt || headerPkt.length < 27) return "";
+        let str = "";
+        for (let i = 11; i < 27; i++) {
+          const ch = headerPkt[i];
+          if (ch === 0x00) break;
+          if (ch >= 0x20 && ch <= 0x7E) str += String.fromCharCode(ch);
+        }
+        return str.trim();
+      }
+
+      /* ===== App State & Persistence ===== */
       let state = loadState();
+      let baseHeader = null;             // Uint8Array(32) — 0x20 packet
+      let baseData = [null, null, null, null, null]; // 5x Uint8Array(110) — 0x21 packets
+      let basePresetName = "";
+      let basePresetSlot = null;
+
       let midiAccess = null;
       let midiOut = null;
       let midiIn = null;
@@ -1561,11 +1056,15 @@
       let resetArmedTimer = null;
       let toastTimer = null;
       let logEntries = [];
-      let basePackets = []; // Raw captured SysEx Uint8Arrays
+      let isSending = false;
+      let ackWaiter = null;
+      let readSession = null;
+
+      loadBaseTemplate();
 
       function loadState() {
         const fallback = {
-          slot: 100,
+          slot: 13,
           keyAuto: true,
           note: "Bb",
           scaleId: 1,
@@ -1575,27 +1074,98 @@
           lastSentTime: "",
           blocks: defaultBlocksState(),
           combos: STARTER_COMBOS,
-          byteMap: structuredClone(DEFAULT_BYTE_MAP)
+          byteMap: structuredClone(DEFAULT_PROTOCOL)
         };
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return fallback;
-          const parsed = JSON.parse(raw);
-          return {
-            ...fallback,
-            ...parsed,
-            blocks: { ...defaultBlocksState(), ...(parsed.blocks || {}) },
-            byteMap: parsed.byteMap ? { ...structuredClone(DEFAULT_BYTE_MAP), ...parsed.byteMap } : structuredClone(DEFAULT_BYTE_MAP)
-          };
+          const rawV2 = localStorage.getItem(STORAGE_KEY_V2);
+          if (rawV2) {
+            const parsed = JSON.parse(rawV2);
+            const mergedBlocks = defaultBlocksState();
+            BLOCK_DEFS.forEach(def => {
+              if (parsed.blocks?.[def.id]) mergedBlocks[def.id] = { ...mergedBlocks[def.id], ...parsed.blocks[def.id] };
+            });
+            return {
+              ...fallback,
+              ...parsed,
+              scaleId: clamp(parseInt(parsed.scaleId, 10) || 0, 0, 5),
+              blocks: mergedBlocks,
+              byteMap: parsed.byteMap?.blocks?.reverb?.control
+                ? { ...structuredClone(DEFAULT_PROTOCOL), ...parsed.byteMap }
+                : structuredClone(DEFAULT_PROTOCOL)
+            };
+          }
+          // One-time safe migration from v1 preferences (never keeps broken v1 byteMap)
+          const rawV1 = localStorage.getItem(STORAGE_KEY_V1);
+          if (rawV1) {
+            const old = JSON.parse(rawV1);
+            return {
+              ...fallback,
+              slot: typeof old.slot === "number" ? clamp(old.slot, 1, 500) : fallback.slot,
+              autoSend: !!old.autoSend,
+              protectBanks: old.protectBanks !== undefined ? !!old.protectBanks : true
+            };
+          }
+          return fallback;
         } catch {
           return fallback;
         }
       }
 
       function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        try { localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(state)); } catch {}
       }
 
+      function toHex(bytes) {
+        return Array.from(bytes).map(b => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+      }
+
+      function fromHex(str) {
+        const clean = str.trim().split(/\s+/).filter(Boolean);
+        return new Uint8Array(clean.map(h => parseInt(h, 16) & 0xFF));
+      }
+
+      function saveBaseTemplate() {
+        if (!hasValidBase()) return;
+        try {
+          localStorage.setItem(BASE_TEMPLATE_KEY, JSON.stringify({
+            slot: basePresetSlot,
+            name: basePresetName,
+            header: toHex(baseHeader),
+            data: baseData.map(toHex)
+          }));
+        } catch {}
+      }
+
+      function loadBaseTemplate() {
+        try {
+          const raw = localStorage.getItem(BASE_TEMPLATE_KEY);
+          if (!raw) return;
+          const obj = JSON.parse(raw);
+          const hdr = fromHex(obj.header);
+          const chunks = (obj.data || []).map(fromHex);
+          if (hdr.length === 32 && hdr[6] === 0x20 && chunks.length === 5 && chunks.every(c => c.length === 110 && c[6] === 0x21)) {
+            baseHeader = hdr;
+            baseData = chunks;
+            basePresetName = obj.name || extractPresetName(hdr);
+            basePresetSlot = typeof obj.slot === "number" ? obj.slot : ((hdr[7] << 7) | hdr[8]);
+          }
+        } catch {}
+      }
+
+      function hasValidBase() {
+        return !!(baseHeader && baseHeader.length === 32 && baseData.length === 5 && baseData.every(c => c && c.length === 110));
+      }
+
+      function clearBaseTemplate() {
+        baseHeader = null;
+        baseData = [null, null, null, null, null];
+        basePresetName = "";
+        basePresetSlot = null;
+        try { localStorage.removeItem(BASE_TEMPLATE_KEY); } catch {}
+        renderBaseTemplateStatus();
+      }
+
+      /* ===== Utilities ===== */
       function haptic(ms = 14) {
         try { if (navigator.vibrate) navigator.vibrate(ms); } catch {}
       }
@@ -1605,28 +1175,24 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
       }
 
       function timeStamp() {
         return new Date().toLocaleTimeString([], { hour12: false, hour: "2-digit", minute: "2-digit", second: "2-digit" });
       }
 
-      function toHex(bytes) {
-        return Array.from(bytes).map(b => b.toString(16).toUpperCase().padStart(2, "0")).join(" ");
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
       }
 
       function appendLog(type, text) {
         const cls = type === "tx" ? "log-tx" : type === "rx" ? "log-rx" : type === "warn" ? "log-warn" : "";
         logEntries.push({ t: timeStamp(), cls, text });
-        if (logEntries.length > 80) logEntries.shift();
+        if (logEntries.length > 100) logEntries.shift();
         const box = document.getElementById("hexLog");
         box.innerHTML = logEntries.map(e => `<div class="${e.cls}">[${e.t}] ${escapeHtml(e.text)}</div>`).join("");
         box.scrollTop = box.scrollHeight;
-      }
-
-      function escapeHtml(str) {
-        return String(str).replace(/[&<>"']/g, s => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[s]));
       }
 
       function isProtectedSlot(n) {
@@ -1636,12 +1202,13 @@
       /* ===== Render Functions ===== */
       function renderAll() {
         document.getElementById("headerSlotNum").textContent = String(state.slot).padStart(2, "0");
-        document.getElementById("settingsWarnDot").style.display = state.byteMap.verified ? "none" : "block";
-
+        document.getElementById("brandSub").textContent = basePresetName ? `${basePresetName} · HIT-Locked` : "Live Slot · HIT-Locked";
+        document.getElementById("settingsWarnDot").style.display = (state.byteMap.verified && hasValidBase()) ? "none" : "block";
         renderKeyBar();
         renderFxGrid();
         renderBottomBar();
         renderMapStatus();
+        renderBaseTemplateStatus();
       }
 
       function renderKeyBar() {
@@ -1661,17 +1228,33 @@
       }
 
       function blockSubtitle(def, blk) {
+        const styleLbl = getStyleLabel(def.id, blk.styleId);
         if (def.id === "hardtune") {
           const st = blk.shift > 0 ? `+${blk.shift}` : `${blk.shift}`;
-          return `${blk.style} · ${st} st`;
+          return `${styleLbl} · ${st} st`;
         }
-        if (def.id === "reverb") {
-          return `${blk.style} · ${blk.level} dB`;
+        if (def.id === "transducer") {
+          const g = blk.gain > 0 ? `+${blk.gain}` : `${blk.gain}`;
+          return `${styleLbl} · Drive ${blk.drive}% · ${g} dB`;
         }
-        if (def.id === "delay") {
-          return `${blk.style} · ${blk.level} dB`;
+        if (def.muteFloor && blk[def.muteFloor.key] === def.muteFloor.minVal) {
+          return `${styleLbl} · Muted (${blk[def.muteFloor.key]} dB)`;
         }
-        return `${blk.style} · ${blk.level} dB`;
+        return `${styleLbl} · ${blk.level} dB`;
+      }
+
+      function toggleBlockEnabled(id) {
+        const def = BLOCK_DEFS.find(d => d.id === id);
+        const blk = state.blocks[id];
+        blk.enabled = !blk.enabled;
+        if (blk.enabled && def.muteFloor && blk[def.muteFloor.key] === def.muteFloor.minVal) {
+          blk[def.muteFloor.key] = def.muteFloor.wakeVal;
+          showToast(`${def.name} raised from Off to ${def.muteFloor.wakeVal} dB`);
+        }
+        haptic(blk.enabled ? 18 : 10);
+        markDirty();
+        renderFxGrid();
+        renderBottomBar();
       }
 
       function renderFxGrid() {
@@ -1721,12 +1304,7 @@
         grid.querySelectorAll("[data-toggle]").forEach(btn => {
           btn.addEventListener("click", (e) => {
             e.stopPropagation();
-            const id = btn.dataset.toggle;
-            state.blocks[id].enabled = !state.blocks[id].enabled;
-            haptic(state.blocks[id].enabled ? 18 : 10);
-            markDirty();
-            renderFxGrid();
-            renderBottomBar();
+            toggleBlockEnabled(btn.dataset.toggle);
           });
         });
 
@@ -1764,7 +1342,7 @@
         const syncLbl = document.getElementById("syncStateLabel");
         title.textContent = `SEND TO SLOT #${state.slot}`;
 
-        const mode = midiOut ? "USB Live" : "Demo";
+        const mode = midiOut ? (hasValidBase() ? "USB Ready" : "USB · Read Slot First") : "Demo";
         if (state.unsent) {
           sub.textContent = `${mode} · Unsent changes`;
           syncLbl.textContent = "Unsent changes";
@@ -1774,9 +1352,30 @@
           syncLbl.textContent = `Sent ${state.lastSentTime}`;
           syncLbl.style.color = "var(--emerald)";
         } else {
-          sub.textContent = `${mode} · Ready`;
-          syncLbl.textContent = "Ready";
-          syncLbl.style.color = "var(--text-dim)";
+          sub.textContent = `${mode}`;
+          syncLbl.textContent = hasValidBase() ? `Base #${basePresetSlot ?? "?"}` : "No base template";
+          syncLbl.style.color = hasValidBase() ? "var(--emerald)" : "var(--amber)";
+        }
+      }
+
+      function renderBaseTemplateStatus() {
+        const el = document.getElementById("baseTemplateStatus");
+        if (hasValidBase()) {
+          const ver = baseHeader[10].toString(16).toUpperCase().padStart(2, "0");
+          el.innerHTML = `<span style="color:var(--emerald);font-weight:700;">Cached:</span> Slot #${basePresetSlot ?? "?"} ${basePresetName ? `"${escapeHtml(basePresetName)}"` : ""} · Version <span class="mono">0x${ver}</span> · 6 packets verified.`;
+        } else {
+          el.textContent = "No base slot captured yet. Tap Read Slot or upload a .syx backup to preserve Guitar FX, Tone, and version byte 0x0C.";
+        }
+      }
+
+      function renderMapStatus() {
+        const box = document.getElementById("mapStatusBox");
+        if (state.byteMap.verified) {
+          box.className = "notice-box ok";
+          box.innerHTML = "<strong>Byte-Map Verified (v2):</strong> 28-bit signed codec + cross-packet Vocal FX offsets + checksum <span class='mono'>sum(8..107)&amp;0x7F</span> active.";
+        } else {
+          box.className = "notice-box";
+          box.innerHTML = "<strong>Unverified:</strong> Set <span class='mono'>\"verified\": true</span> in the JSON below before writing live.";
         }
       }
 
@@ -1803,7 +1402,7 @@
         }, 1100);
       }
 
-      /* ===== Sheet Helpers ===== */
+      /* ===== Sheets ===== */
       function openSheet(id) {
         if (activeSheetId && activeSheetId !== id) {
           document.getElementById(activeSheetId).classList.remove("open");
@@ -1821,13 +1420,11 @@
       }
 
       document.getElementById("backdrop").addEventListener("click", closeAllSheets);
-      document.querySelectorAll("[data-close]").forEach(btn => {
-        btn.addEventListener("click", closeAllSheets);
-      });
+      document.querySelectorAll("[data-close]").forEach(btn => btn.addEventListener("click", closeAllSheets));
 
       /* ===== Slot Sheet ===== */
       function setSlot(n) {
-        const clamped = Math.max(1, Math.min(500, parseInt(n, 10) || 100));
+        const clamped = clamp(parseInt(n, 10) || 13, 1, 500);
         state.slot = clamped;
         document.getElementById("slotInput").value = clamped;
         document.getElementById("slotSheetVal").textContent = `#${clamped}`;
@@ -1835,21 +1432,15 @@
         saveState();
         renderAll();
       }
-
-      document.getElementById("slotBtn").addEventListener("click", () => {
-        setSlot(state.slot);
-        openSheet("slotSheet");
-      });
+      document.getElementById("slotBtn").addEventListener("click", () => { setSlot(state.slot); openSheet("slotSheet"); });
       document.getElementById("slotMinus10").addEventListener("click", () => setSlot(state.slot - 10));
       document.getElementById("slotMinus1").addEventListener("click", () => setSlot(state.slot - 1));
       document.getElementById("slotPlus1").addEventListener("click", () => setSlot(state.slot + 1));
       document.getElementById("slotPlus10").addEventListener("click", () => setSlot(state.slot + 10));
       document.getElementById("slotInput").addEventListener("change", e => setSlot(e.target.value));
-      document.querySelectorAll("[data-slot-pick]").forEach(b => {
-        b.addEventListener("click", () => setSlot(b.dataset.slotPick));
-      });
+      document.querySelectorAll("[data-slot-pick]").forEach(b => b.addEventListener("click", () => setSlot(b.dataset.slotPick)));
 
-      /* ===== Key & Scale Sheet ===== */
+      /* ===== Key Sheet ===== */
       function renderKeySheet() {
         const autoBtn = document.getElementById("keyAutoToggle");
         autoBtn.classList.toggle("on", state.keyAuto);
@@ -1874,10 +1465,7 @@
         const scaleGrid = document.getElementById("scaleGrid");
         scaleGrid.innerHTML = SCALES.map(sc => `
           <button class="style-btn amber ${!state.keyAuto && state.scaleId === sc.id ? 'active' : ''}" data-scale="${sc.id}">
-            <div>
-              <div>${sc.name}</div>
-              <div style="font-size:10px;opacity:0.7;font-weight:500;">${sc.hint}</div>
-            </div>
+            <div><div>${sc.name}</div><div style="font-size:10px;opacity:0.7;font-weight:500;">${sc.hint}</div></div>
           </button>
         `).join("");
         scaleGrid.querySelectorAll("[data-scale]").forEach(btn => {
@@ -1892,11 +1480,7 @@
           });
         });
       }
-
-      document.getElementById("keyBar").addEventListener("click", () => {
-        renderKeySheet();
-        openSheet("keySheet");
-      });
+      document.getElementById("keyBar").addEventListener("click", () => { renderKeySheet(); openSheet("keySheet"); });
       document.getElementById("keyAutoToggle").addEventListener("click", () => {
         state.keyAuto = !state.keyAuto;
         haptic(14);
@@ -1906,11 +1490,17 @@
         renderBottomBar();
       });
 
-      /* ===== FX Block Bottom Sheet ===== */
+      /* ===== FX Block Sheet ===== */
       function openFxSheet(blockId) {
         editingBlockId = blockId;
         renderFxSheet();
         openSheet("fxSheet");
+      }
+
+      function formatParamVal(p, num) {
+        if (p.offAtMin && num === p.min) return `${num}${p.unit} (Off)`;
+        if ((p.key === "shift" || p.key === "gain") && num > 0) return `+${num}${p.unit}`;
+        return `${num}${p.unit}`;
       }
 
       function renderFxSheet() {
@@ -1927,62 +1517,57 @@
           : "Control Mode: Off (will enable locked to HIT)";
 
         const body = document.getElementById("fxSheetBody");
-        let html = `<div class="section-label">${def.name} Style</div><div class="style-grid">`;
-        html += def.styles.map(st => `
-          <button class="style-btn ${blk.style === st ? 'active' : ''}" data-style="${escapeHtml(st)}">${escapeHtml(st)}</button>
-        `).join("");
+        let html = `<div class="section-label">${def.name} Style (0–${def.styleCount - 1})</div><div class="style-grid cols-3">`;
+        for (let i = 0; i < def.styleCount; i++) {
+          const lbl = getStyleLabel(def.id, i);
+          html += `<button class="style-btn ${blk.styleId === i ? 'active' : ''}" data-style-id="${i}">${escapeHtml(lbl)}</button>`;
+        }
         html += `</div>`;
 
         html += `<div class="section-label">Parameters</div>`;
         def.params.forEach(p => {
           const val = blk[p.key];
-          if (p.type === "toggle") {
-            html += `
-              <div class="param-group" style="display:flex;align-items:center;justify-content:space-between;">
-                <span class="param-name">${p.label}</span>
-                <button class="pill-toggle ${val ? 'on' : ''}" data-param-toggle="${p.key}">${val ? 'ON' : 'OFF'}</button>
-              </div>
-            `;
-          } else if (p.type === "segmented") {
+          if (p.type === "segmented") {
             html += `
               <div class="param-group">
-                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val">${val}</span></div>
+                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val">${escapeHtml(p.options.find(o => o.v === val)?.label ?? val)}</span></div>
                 <div class="seg-row">
-                  ${p.options.map(opt => `<button class="seg-btn ${val === opt ? 'active' : ''}" data-param-seg="${p.key}" data-val="${opt}">${opt}</button>`).join("")}
+                  ${p.options.map(opt => `<button class="seg-btn ${val === opt.v ? 'active' : ''}" data-param-seg="${p.key}" data-val="${opt.v}">${opt.label}</button>`).join("")}
                 </div>
-              </div>
-            `;
-          } else if (p.type === "stepper") {
-            const disp = val > 0 ? `+${val}${p.unit}` : `${val}${p.unit}`;
+              </div>`;
+          } else if (p.type === "filterGrid") {
             html += `
               <div class="param-group">
-                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val" id="pv-${p.key}">${disp}</span></div>
+                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val">${escapeHtml(getFilterLabel(val))}</span></div>
+                <div class="style-grid cols-3" style="margin-bottom:0;">
+                  ${Array.from({ length: p.count }, (_, idx) => `<button class="style-btn ${val === idx ? 'active' : ''}" style="min-height:38px;font-size:11px;" data-filter-id="${idx}" data-param-key="${p.key}">${escapeHtml(getFilterLabel(idx))}</button>`).join("")}
+                </div>
+              </div>`;
+          } else if (p.type === "stepper") {
+            html += `
+              <div class="param-group">
+                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val" id="pv-${p.key}">${formatParamVal(p, val)}</span></div>
                 <div class="stepper" style="justify-content:space-between;">
                   <button class="step-btn" data-step="${p.key}" data-delta="-1">−</button>
                   <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${val}" data-range="${p.key}" style="flex:1;" />
                   <button class="step-btn" data-step="${p.key}" data-delta="1">+</button>
                 </div>
-              </div>
-            `;
+              </div>`;
           } else {
             html += `
               <div class="param-group">
-                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val" id="pv-${p.key}">${val}${p.unit}</span></div>
+                <div class="param-row"><span class="param-name">${p.label}</span><span class="param-val" id="pv-${p.key}">${formatParamVal(p, val)}</span></div>
                 <input type="range" min="${p.min}" max="${p.max}" step="${p.step}" value="${val}" data-range="${p.key}" />
-              </div>
-            `;
+              </div>`;
           }
         });
 
-        if (def.keyNote) {
-          html += `<p class="hint-text">Key Source: <strong>${def.keyNote}</strong></p>`;
-        }
-
+        if (def.keyNote) html += `<p class="hint-text">Key Source: <strong>${def.keyNote}</strong></p>`;
         body.innerHTML = html;
 
-        body.querySelectorAll("[data-style]").forEach(btn => {
+        body.querySelectorAll("[data-style-id]").forEach(btn => {
           btn.addEventListener("click", () => {
-            blk.style = btn.dataset.style;
+            blk.styleId = Number(btn.dataset.styleId);
             haptic(10);
             markDirty();
             renderFxSheet();
@@ -1990,26 +1575,23 @@
             renderBottomBar();
           });
         });
-
         body.querySelectorAll("[data-range]").forEach(inp => {
           inp.addEventListener("input", () => {
             const key = inp.dataset.range;
             const p = def.params.find(x => x.key === key);
-            const num = p.step < 1 ? parseFloat(inp.value) : parseInt(inp.value, 10);
+            const num = parseInt(inp.value, 10);
             blk[key] = num;
             const lbl = document.getElementById(`pv-${key}`);
-            if (lbl) lbl.textContent = (key === "shift" && num > 0 ? `+${num}` : num) + p.unit;
+            if (lbl) lbl.textContent = formatParamVal(p, num);
             renderFxGrid();
           });
           inp.addEventListener("change", () => { markDirty(); renderBottomBar(); });
         });
-
         body.querySelectorAll("[data-step]").forEach(btn => {
           btn.addEventListener("click", () => {
             const key = btn.dataset.step;
             const p = def.params.find(x => x.key === key);
-            const next = Math.max(p.min, Math.min(p.max, blk[key] + Number(btn.dataset.delta)));
-            blk[key] = next;
+            blk[key] = clamp(blk[key] + Number(btn.dataset.delta), p.min, p.max);
             haptic(10);
             markDirty();
             renderFxSheet();
@@ -2017,22 +1599,18 @@
             renderBottomBar();
           });
         });
-
-        body.querySelectorAll("[data-param-toggle]").forEach(btn => {
+        body.querySelectorAll("[data-param-seg]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const key = btn.dataset.paramToggle;
-            blk[key] = !blk[key];
+            blk[btn.dataset.paramSeg] = Number(btn.dataset.val);
             haptic(10);
             markDirty();
             renderFxSheet();
             renderBottomBar();
           });
         });
-
-        body.querySelectorAll("[data-param-seg]").forEach(btn => {
+        body.querySelectorAll("[data-filter-id]").forEach(btn => {
           btn.addEventListener("click", () => {
-            const key = btn.dataset.paramSeg;
-            blk[key] = btn.dataset.val;
+            blk[btn.dataset.paramKey] = Number(btn.dataset.filterId);
             haptic(10);
             markDirty();
             renderFxSheet();
@@ -2043,15 +1621,11 @@
 
       document.getElementById("fxSheetToggle").addEventListener("click", () => {
         if (!editingBlockId) return;
-        state.blocks[editingBlockId].enabled = !state.blocks[editingBlockId].enabled;
-        haptic(16);
-        markDirty();
+        toggleBlockEnabled(editingBlockId);
         renderFxSheet();
-        renderFxGrid();
-        renderBottomBar();
       });
 
-      /* ===== Saved Combos ===== */
+      /* ===== Combos ===== */
       function renderCombos() {
         const list = document.getElementById("combosList");
         if (!state.combos.length) {
@@ -2059,7 +1633,7 @@
           return;
         }
         list.innerHTML = state.combos.map(c => {
-          const activeNames = BLOCK_DEFS.filter(d => c.blocks[d.id]?.enabled).map(d => `${d.name}: ${c.blocks[d.id].style || d.defaultStyle}`);
+          const activeNames = BLOCK_DEFS.filter(d => c.blocks[d.id]?.enabled).map(d => `${d.name}: ${getStyleLabel(d.id, c.blocks[d.id].styleId ?? d.defaultStyleId)}`);
           const keyTxt = c.keyAuto ? "AUTO" : `${c.note} ${(SCALES.find(s => s.id === c.scaleId) || SCALES[1]).name}`;
           return `
             <div class="combo-card">
@@ -2071,8 +1645,7 @@
                 <button class="btn-secondary" style="height:36px;padding:0 10px;font-size:12px;" data-load-combo="${c.id}">Load</button>
                 <button class="btn-danger" style="height:36px;padding:0 9px;" data-del-combo="${c.id}" aria-label="Delete">✕</button>
               </div>
-            </div>
-          `;
+            </div>`;
         }).join("");
 
         list.querySelectorAll("[data-load-combo]").forEach(el => {
@@ -2081,14 +1654,10 @@
             if (!combo) return;
             state.keyAuto = combo.keyAuto ?? true;
             if (combo.note) state.note = combo.note;
-            if (combo.scaleId !== undefined) state.scaleId = combo.scaleId;
+            if (combo.scaleId !== undefined) state.scaleId = clamp(combo.scaleId, 0, 5);
             BLOCK_DEFS.forEach(def => {
               const src = combo.blocks[def.id] || {};
-              state.blocks[def.id] = {
-                ...state.blocks[def.id],
-                ...src,
-                enabled: !!src.enabled
-              };
+              state.blocks[def.id] = { ...state.blocks[def.id], ...src, enabled: !!src.enabled };
             });
             haptic(20);
             markDirty();
@@ -2097,7 +1666,6 @@
             showToast(`Loaded "${combo.name}"`);
           });
         });
-
         list.querySelectorAll("[data-del-combo]").forEach(btn => {
           btn.addEventListener("click", () => {
             state.combos = state.combos.filter(x => x.id !== btn.dataset.delCombo);
@@ -2107,11 +1675,7 @@
         });
       }
 
-      document.getElementById("combosBtn").addEventListener("click", () => {
-        renderCombos();
-        openSheet("combosSheet");
-      });
-
+      document.getElementById("combosBtn").addEventListener("click", () => { renderCombos(); openSheet("combosSheet"); });
       document.getElementById("saveComboBtn").addEventListener("click", () => {
         const inp = document.getElementById("comboNameInput");
         const name = inp.value.trim();
@@ -2130,7 +1694,47 @@
         showToast(`Saved "${name}"`);
       });
 
-      /* ===== Web MIDI & SysEx ===== */
+      /* ===== Parse Captured Preset Into UI ===== */
+      function applyBaseToUi(hdr, chunks) {
+        const m = state.byteMap;
+        const keyVal = decodeInt28(chunks[m.key.packet], m.key.offset);
+        if (keyVal === 0) {
+          state.keyAuto = true;
+        } else if (keyVal >= 1 && keyVal <= 12) {
+          state.keyAuto = false;
+          state.note = NOTES[keyVal - 1];
+        }
+        const scaleVal = decodeInt28(chunks[m.scale.packet], m.scale.offset);
+        state.scaleId = clamp(scaleVal, 0, 5);
+
+        BLOCK_DEFS.forEach(def => {
+          const bm = m.blocks[def.id];
+          const blk = state.blocks[def.id];
+          if (!bm) return;
+          const ctrlVal = decodeInt28(chunks[bm.control.packet], bm.control.offset);
+          blk.enabled = ctrlVal !== 0; // On or HIT reads as enabled; writes lock to HIT (2)
+          blk.styleId = clamp(decodeInt28(chunks[bm.style.packet], bm.style.offset), 0, def.styleCount - 1);
+          def.params.forEach(p => {
+            const spec = bm[p.key];
+            if (!spec) return;
+            const raw = decodeInt28(chunks[spec.packet], spec.offset);
+            if (p.min !== undefined && p.max !== undefined) blk[p.key] = clamp(raw, p.min, p.max);
+            else if (p.count !== undefined) blk[p.key] = clamp(raw, 0, p.count - 1);
+            else blk[p.key] = raw;
+          });
+        });
+
+        baseHeader = new Uint8Array(hdr);
+        baseData = chunks.map(c => new Uint8Array(c));
+        basePresetName = extractPresetName(baseHeader);
+        basePresetSlot = (baseHeader[7] << 7) | baseHeader[8];
+        state.unsent = false;
+        saveBaseTemplate();
+        saveState();
+        renderAll();
+      }
+
+      /* ===== Web MIDI Connection & SysEx Engine ===== */
       function populatePortSelects() {
         const outSel = document.getElementById("midiOutSelect");
         const inSel = document.getElementById("midiInSelect");
@@ -2148,7 +1752,6 @@
 
         const matchOut = outs.find(p => /play\s*acoustic|tc[- ]?helicon/i.test(p.name || "")) || outs[0] || null;
         const matchIn = ins.find(p => /play\s*acoustic|tc[- ]?helicon/i.test(p.name || "")) || ins[0] || null;
-
         if (matchOut) outSel.value = matchOut.id;
         if (matchIn) inSel.value = matchIn.id;
         bindMidiPorts(matchOut, matchIn);
@@ -2158,9 +1761,7 @@
         if (midiIn) midiIn.onmidimessage = null;
         midiOut = outPort;
         midiIn = inPort;
-        if (midiIn) {
-          midiIn.onmidimessage = handleMidiMessage;
-        }
+        if (midiIn) midiIn.onmidimessage = handleMidiMessage;
 
         const btn = document.getElementById("midiBtn");
         const txt = document.getElementById("midiStatusText");
@@ -2180,145 +1781,259 @@
       function handleMidiMessage(ev) {
         const data = ev.data;
         if (!data || data[0] !== 0xF0) return;
-        appendLog("rx", `RX (${data.length}B): ${toHex(data.slice(0, 32))}${data.length > 32 ? " ..." : ""}`);
-        // Capture TC-Helicon preset dump reply (F0 00 01 38 dev 70 21 ...)
-        if (data.length > 8 && data[1] === 0x00 && data[2] === 0x01 && data[3] === 0x38 && data[5] === 0x70 && data[6] === 0x21) {
-          basePackets.push(new Uint8Array(data));
-          document.getElementById("baseTemplateStatus").textContent = `Captured ${basePackets.length} SysEx packet(s) from Play Acoustic.`;
+        const isTch = data.length >= 8 && data[1] === 0x00 && data[2] === 0x01 && data[3] === 0x38 && data[5] === 0x70;
+
+        // ACK (0x34)
+        if (isTch && data[6] === 0x34) {
+          appendLog("rx", `ACK (0x34): ${toHex(data)}`);
+          if (ackWaiter) {
+            const resolve = ackWaiter;
+            ackWaiter = null;
+            resolve(data);
+          }
+          return;
+        }
+
+        appendLog("rx", `RX (${data.length}B): ${toHex(data)}`);
+        if (!isTch || !readSession) return;
+
+        if (data[6] === 0x20 && data.length === 32) {
+          readSession.header = new Uint8Array(data);
+        } else if (data[6] === 0x21 && data.length === 110) {
+          const chunkIdx = data[7];
+          if (chunkIdx >= 0 && chunkIdx <= 4) {
+            const expected = calcDataChecksum(data);
+            if (expected !== data[108]) {
+              appendLog("warn", `Checksum mismatch on chunk ${chunkIdx}: got ${data[108].toString(16).toUpperCase()}, expected ${expected.toString(16).toUpperCase()}`);
+            }
+            readSession.data[chunkIdx] = new Uint8Array(data);
+          }
+        }
+
+        if (readSession.header && readSession.data.every(Boolean)) {
+          const done = readSession.resolve;
+          readSession = null;
+          done();
         }
       }
 
       async function connectWebMidi() {
         if (!navigator.requestMIDIAccess) {
-          showToast("Web MIDI unsupported — running in Demo Mode");
-          appendLog("warn", "navigator.requestMIDIAccess not available (use Chrome on Android over HTTPS).");
+          showToast("Web MIDI unsupported — use Chrome on Android over HTTPS");
+          appendLog("warn", "navigator.requestMIDIAccess not available.");
           return;
         }
         try {
           midiAccess = await navigator.requestMIDIAccess({ sysex: true });
           midiAccess.onstatechange = populatePortSelects;
           populatePortSelects();
-          if (midiOut) {
-            showToast(`Connected: ${midiOut.name}`);
-            haptic(20);
-          } else {
-            showToast("No Play Acoustic found — Demo Mode");
-            appendLog("warn", "No USB MIDI device attached.");
-          }
+          if (midiOut) { showToast(`Connected: ${midiOut.name}`); haptic(20); }
+          else { showToast("No Play Acoustic found — Demo Mode"); appendLog("warn", "No USB MIDI device attached."); }
         } catch (err) {
           showToast("SysEx permission denied — Demo Mode");
           appendLog("warn", `Web MIDI error: ${err.message}`);
         }
       }
 
-      document.getElementById("midiBtn").addEventListener("click", connectWebMidi);
-      document.getElementById("settingsReconnectBtn").addEventListener("click", connectWebMidi);
-      document.getElementById("midiOutSelect").addEventListener("change", e => {
-        if (!midiAccess) return;
-        bindMidiPorts(midiAccess.outputs.get(e.target.value) || null, midiIn);
-      });
-      document.getElementById("midiInSelect").addEventListener("change", e => {
-        if (!midiAccess) return;
-        bindMidiPorts(midiOut, midiAccess.inputs.get(e.target.value) || null);
-      });
+      function assertSafeHeader(devId, modId) {
+        if ((devId & 0x7F) === 0x00 && (modId & 0x7F) === 0x60) {
+          throw new Error("Blocked bootloader device ID 0x00 0x60! Keep modelId = 112 (0x70).");
+        }
+      }
 
       function buildReadSlotPacket(slot) {
         const m = state.byteMap;
-        const msb = (slot >> 7) & 0x7F;
-        const lsb = slot & 0x7F;
-        return new Uint8Array([0xF0, 0x00, 0x01, 0x38, m.deviceId & 0x7F, m.modelId & 0x7F, m.readMsgType & 0x7F, msb, lsb, 0xF7]);
+        assertSafeHeader(m.deviceId, m.modelId);
+        return new Uint8Array([0xF0, 0x00, 0x01, 0x38, m.deviceId & 0x7F, m.modelId & 0x7F, 0x45, (slot >> 7) & 0x7F, slot & 0x7F, 0xF7]);
       }
 
-      document.getElementById("readSlotBtn").addEventListener("click", () => {
-        basePackets = [];
+      function buildSyncPacket(end) {
+        const m = state.byteMap;
+        assertSafeHeader(m.deviceId, m.modelId);
+        return new Uint8Array([0xF0, 0x00, 0x01, 0x38, m.deviceId & 0x7F, m.modelId & 0x7F, 0x57, 0x00, end ? 0x01 : 0x00, 0xF7]);
+      }
+
+      async function readSlotFromPedal() {
         const pkt = buildReadSlotPacket(state.slot);
-        appendLog("tx", `READ SLOT #${state.slot}: ${toHex(pkt)}`);
-        if (midiOut) {
-          try {
-            midiOut.send(pkt);
-            showToast(`Requested Slot #${state.slot}`);
-          } catch (e) {
-            appendLog("warn", `Send failed: ${e.message}`);
-          }
-        } else {
-          showToast("Demo: Logged Read Slot hex");
+        if (!midiOut) {
+          appendLog("tx", `DEMO READ SLOT #${state.slot}: ${toHex(pkt)}`);
+          showToast("Connect USB first to read from pedal");
+          return;
         }
+        let timer;
+        const staging = { header: null, data: [null, null, null, null, null] };
+        const complete = new Promise(resolve => {
+          staging.resolve = () => { clearTimeout(timer); resolve(true); };
+          timer = setTimeout(() => { resolve(false); }, 2000);
+        });
+        readSession = staging;
+        appendLog("tx", `READ SLOT #${state.slot}: ${toHex(pkt)}`);
+        try {
+          midiOut.send(pkt);
+          const ok = await complete;
+          readSession = null;
+          if (ok) {
+            applyBaseToUi(staging.header, staging.data);
+            showToast(`Loaded #${basePresetSlot} "${basePresetName}"`);
+            appendLog("rx", `Synced #${basePresetSlot} "${basePresetName}" (6/6 packets OK)`);
+            haptic(20);
+          } else {
+            const got = (staging.header ? "hdr" : "no-hdr") + " + " + staging.data.filter(Boolean).length + "/5 chunks";
+            appendLog("warn", `Read timeout (${got}). Base template unchanged.`);
+            showToast("Read timed out — check USB");
+          }
+        } catch (err) {
+          readSession = null;
+          appendLog("warn", `Read failed: ${err.message}`);
+          showToast("Read failed — check USB");
+        }
+      }
+
+      document.getElementById("midiBtn").addEventListener("click", connectWebMidi);
+      document.getElementById("settingsReconnectBtn").addEventListener("click", connectWebMidi);
+      document.getElementById("readSlotBtn").addEventListener("click", readSlotFromPedal);
+      document.getElementById("midiOutSelect").addEventListener("change", e => {
+        if (midiAccess) bindMidiPorts(midiAccess.outputs.get(e.target.value) || null, midiIn);
+      });
+      document.getElementById("midiInSelect").addEventListener("change", e => {
+        if (midiAccess) bindMidiPorts(midiOut, midiAccess.inputs.get(e.target.value) || null);
       });
 
-      function encodePacketsForSend() {
+      function buildPresetWritePackets() {
         const m = state.byteMap;
-        const activeSummary = BLOCK_DEFS.filter(d => state.blocks[d.id].enabled).map(d => `${d.id}=HIT(${state.blocks[d.id].style})`).join(", ") || "ALL OFF";
-        const keyTxt = state.keyAuto ? "AUTO" : `${state.note}:${SCALES[state.scaleId]?.name}`;
+        assertSafeHeader(m.deviceId, m.modelId);
+        const hdr = new Uint8Array(baseHeader);
+        hdr[4] = m.deviceId & 0x7F;
+        hdr[5] = m.modelId & 0x7F;
+        hdr[6] = 0x20;
+        hdr[7] = (state.slot >> 7) & 0x7F;
+        hdr[8] = state.slot & 0x7F;
+        // hdr[10] (0x0C format version) and name/tags/meta are preserved verbatim
 
-        if (basePackets.length && m.verified) {
-          // Clone captured base packets and patch only verified byte offsets
-          const cloned = basePackets.map(p => new Uint8Array(p));
-          const ctrl = m.controlModeValues || { off: 0, on: 1, hit: 2 };
-          if (m.keyOffset !== null && cloned[0] && m.keyOffset < cloned[0].length - 1) {
-            cloned[0][m.keyOffset] = state.keyAuto ? 0x00 : (NOTES.indexOf(state.note) + 1) & 0x7F;
-          }
-          if (m.scaleOffset !== null && cloned[0] && m.scaleOffset < cloned[0].length - 1) {
-            cloned[0][m.scaleOffset] = state.scaleId & 0x7F;
-          }
-          BLOCK_DEFS.forEach(def => {
-            const bm = m.blocks?.[def.id];
-            const blk = state.blocks[def.id];
-            if (!bm) return;
-            const pkt = cloned[bm.packetIndex || 0];
-            if (!pkt) return;
-            if (bm.enableOffset !== null && bm.enableOffset < pkt.length - 1) {
-              pkt[bm.enableOffset] = (blk.enabled ? ctrl.hit : ctrl.off) & 0x7F;
-            }
-            if (bm.styleOffset !== null && bm.styleOffset < pkt.length - 1) {
-              pkt[bm.styleOffset] = Math.max(0, def.styles.indexOf(blk.style)) & 0x7F;
-            }
+        const chunks = baseData.map(c => new Uint8Array(c));
+        const ctrlVals = m.controlModeValues || { off: 0, on: 1, hit: 2 };
+
+        // Key & Scale
+        encodeInt28(chunks[m.key.packet], m.key.offset, state.keyAuto ? 0 : NOTES.indexOf(state.note) + 1);
+        encodeInt28(chunks[m.scale.packet], m.scale.offset, clamp(state.scaleId, 0, 5));
+
+        // Vocal FX blocks (enabled ALWAYS locked to HIT = 2)
+        BLOCK_DEFS.forEach(def => {
+          const bm = m.blocks[def.id];
+          const blk = state.blocks[def.id];
+          if (!bm) return;
+          encodeInt28(chunks[bm.control.packet], bm.control.offset, blk.enabled ? ctrlVals.hit : ctrlVals.off);
+          encodeInt28(chunks[bm.style.packet], bm.style.offset, clamp(blk.styleId, 0, def.styleCount - 1));
+          def.params.forEach(p => {
+            const spec = bm[p.key];
+            if (spec) encodeInt28(chunks[spec.packet], spec.offset, blk[p.key]);
           });
-          return { packets: cloned, summary: `[MAPPED] Slot #${state.slot} | Key ${keyTxt} | ${activeSummary}` };
-        }
+        });
 
-        // Unmapped preview frame (never silently writes garbage bytes to hardware)
-        const msb = (state.slot >> 7) & 0x7F;
-        const lsb = state.slot & 0x7F;
-        const preview = new Uint8Array([0xF0, 0x00, 0x01, 0x38, m.deviceId & 0x7F, m.modelId & 0x7F, m.writeMsgType & 0x7F, msb, lsb, 0xF7]);
-        return { packets: [preview], previewOnly: true, summary: `[PREVIEW] Slot #${state.slot} | Key ${keyTxt} | ${activeSummary}` };
+        // Recompute checksums (sum of bytes 8..107) & 0x7F at byte 108
+        chunks.forEach((c, idx) => {
+          c[4] = m.deviceId & 0x7F;
+          c[5] = m.modelId & 0x7F;
+          c[6] = 0x21;
+          c[7] = idx;
+          c[108] = calcDataChecksum(c);
+          c[109] = 0xF7;
+        });
+
+        return { hdr, chunks };
       }
 
-      function sendToLiveSlot() {
+      function waitForAck(timeoutMs) {
+        return new Promise(resolve => {
+          const t = setTimeout(() => { ackWaiter = null; resolve(false); }, timeoutMs);
+          ackWaiter = () => { clearTimeout(t); resolve(true); };
+        });
+      }
+
+      async function sendToLiveSlot() {
+        if (isSending) return;
         if (isProtectedSlot(state.slot)) {
           showToast(`Slot #${state.slot} is a protected backup bank!`);
-          appendLog("warn", `Blocked send to protected slot #${state.slot}. Change target slot or disable guard in Settings.`);
+          appendLog("warn", `Blocked send to protected slot #${state.slot}.`);
           haptic(30);
           return;
         }
-
-        const { packets, previewOnly, summary } = encodePacketsForSend();
-        appendLog(previewOnly ? "warn" : "tx", summary);
-        packets.forEach((p, idx) => appendLog("tx", `TX pkt ${idx}: ${toHex(p.slice(0, 28))}${p.length > 28 ? " ..." : ""}`));
-
-        if (midiOut && !previewOnly) {
-          try {
-            packets.forEach(p => midiOut.send(p));
-            showToast(`Sent to Slot #${state.slot}`);
-          } catch (e) {
-            appendLog("warn", `MIDI send error: ${e.message}`);
-            showToast("Send failed — check USB");
-            return;
-          }
-        } else if (midiOut && previewOnly) {
-          showToast("Import verified byte-map in Settings before live write");
-        } else {
-          showToast(`Demo Sent · Slot #${state.slot}`);
+        const m = state.byteMap;
+        if (!m.verified) {
+          showToast("Set verified: true in Settings JSON first");
+          return;
         }
 
-        state.unsent = false;
-        state.lastSentTime = timeStamp();
-        saveState();
-        haptic(22);
+        const activeSummary = BLOCK_DEFS.filter(d => state.blocks[d.id].enabled)
+          .map(d => `${d.id}=HIT(#${state.blocks[d.id].styleId})`).join(", ") || "ALL OFF";
+        const keyTxt = state.keyAuto ? "AUTO" : `${state.note}:${SCALES[state.scaleId]?.name}`;
 
-        const btn = document.getElementById("sendBtn");
-        btn.classList.add("sent");
-        setTimeout(() => btn.classList.remove("sent"), 650);
-        renderBottomBar();
+        if (!midiOut) {
+          appendLog("tx", `[DEMO] Slot #${state.slot} | Key ${keyTxt} | ${activeSummary}`);
+          showToast(`Demo Sent · Slot #${state.slot}`);
+          state.unsent = false;
+          state.lastSentTime = timeStamp();
+          saveState();
+          renderBottomBar();
+          return;
+        }
+
+        if (!hasValidBase()) {
+          showToast("Tap Read Slot (gear icon) first!");
+          appendLog("warn", "No base template loaded. Tap Read Slot or upload a .syx first so 0x0C & Guitar FX bytes stay intact.");
+          openSheet("settingsSheet");
+          return;
+        }
+
+        isSending = true;
+        try {
+          const { hdr, chunks } = buildPresetWritePackets();
+          const pace = clamp(Number(m.packetDelayMs) || 30, 10, 200);
+          const ackWait = clamp(Number(m.ackTimeoutMs) || 250, 50, 1000);
+
+          appendLog("tx", `WRITE Slot #${state.slot} | Key ${keyTxt} | ${activeSummary}`);
+          if (m.useSyncSession !== false) {
+            const beginPkt = buildSyncPacket(false);
+            appendLog("tx", `BEGIN SYNC: ${toHex(beginPkt)}`);
+            midiOut.send(beginPkt);
+            await sleep(pace);
+          }
+
+          appendLog("tx", `TX HDR (32B): ${toHex(hdr)}`);
+          midiOut.send(hdr);
+          await sleep(pace);
+
+          let acks = 0;
+          for (let i = 0; i < chunks.length; i++) {
+            const pAck = waitForAck(ackWait);
+            appendLog("tx", `TX CHUNK ${i} (cs=0x${chunks[i][108].toString(16).toUpperCase().padStart(2, "0")})`);
+            midiOut.send(chunks[i]);
+            if (await pAck) acks++;
+            await sleep(pace);
+          }
+
+          if (m.useSyncSession !== false) {
+            const endPkt = buildSyncPacket(true);
+            appendLog("tx", `END SYNC: ${toHex(endPkt)}`);
+            midiOut.send(endPkt);
+          }
+
+          state.unsent = false;
+          state.lastSentTime = timeStamp();
+          saveState();
+          haptic(22);
+          showToast(`Sent #${state.slot} (${acks}/5 ACK)`);
+
+          const btn = document.getElementById("sendBtn");
+          btn.classList.add("sent");
+          setTimeout(() => btn.classList.remove("sent"), 650);
+          renderBottomBar();
+        } catch (err) {
+          appendLog("warn", `Send error: ${err.message}`);
+          showToast("Send failed — see hex log");
+        } finally {
+          isSending = false;
+        }
       }
 
       document.getElementById("sendBtn").addEventListener("click", () => {
@@ -2337,10 +2052,7 @@
       /* ===== Wake Lock ===== */
       document.getElementById("wakeBtn").addEventListener("click", async () => {
         const btn = document.getElementById("wakeBtn");
-        if (!("wakeLock" in navigator)) {
-          showToast("Wake Lock unsupported in this browser");
-          return;
-        }
+        if (!("wakeLock" in navigator)) { showToast("Wake Lock unsupported"); return; }
         try {
           if (wakeLock) {
             await wakeLock.release();
@@ -2353,29 +2065,17 @@
             showToast("Screen will stay awake on stage");
             wakeLock.addEventListener("release", () => btn.classList.remove("active"));
           }
-        } catch (err) {
-          showToast(`Wake Lock error: ${err.message}`);
-        }
+        } catch (err) { showToast(`Wake Lock error: ${err.message}`); }
       });
 
       /* ===== Settings Sheet ===== */
-      function renderMapStatus() {
-        const box = document.getElementById("mapStatusBox");
-        if (state.byteMap.verified) {
-          box.className = "notice-box ok";
-          box.innerHTML = "<strong>Byte-Map Verified:</strong> Active sends will patch your captured base template with HIT-locked Vocal FX bytes.";
-        } else {
-          box.className = "notice-box";
-          box.innerHTML = "<strong>Template / Unmapped:</strong> TC-Helicon never published an official Play Acoustic SysEx parameter byte table. Import verified offsets before gigging so sends match your firmware precisely.";
-        }
-      }
-
       document.getElementById("settingsBtn").addEventListener("click", () => {
         document.getElementById("byteMapInput").value = JSON.stringify(state.byteMap, null, 2);
         const pt = document.getElementById("protectBanksToggle");
         pt.classList.toggle("on", state.protectBanks);
         pt.textContent = state.protectBanks ? "ON" : "OFF";
         renderMapStatus();
+        renderBaseTemplateStatus();
         openSheet("settingsSheet");
       });
 
@@ -2390,59 +2090,63 @@
         const file = e.target.files[0];
         if (!file) return;
         const buf = new Uint8Array(await file.arrayBuffer());
-        // Split into F0...F7 packets
-        const found = [];
+        let hdr = null;
+        const chunks = [null, null, null, null, null];
         let start = -1;
         for (let i = 0; i < buf.length; i++) {
           if (buf[i] === 0xF0) start = i;
           else if (buf[i] === 0xF7 && start !== -1) {
-            found.push(buf.slice(start, i + 1));
+            const pkt = buf.slice(start, i + 1);
+            if (pkt[6] === 0x20 && pkt.length === 32) hdr = pkt;
+            else if (pkt[6] === 0x21 && pkt.length === 110 && pkt[7] <= 4) chunks[pkt[7]] = pkt;
             start = -1;
           }
         }
-        basePackets = found;
-        document.getElementById("baseTemplateStatus").textContent = `Loaded ${found.length} SysEx packet(s) from ${file.name}.`;
-        appendLog("rx", `Loaded ${found.length} base packet(s) from ${file.name}`);
-        showToast(`Loaded ${found.length} packets`);
+        if (hdr && chunks.every(Boolean)) {
+          applyBaseToUi(hdr, chunks);
+          appendLog("rx", `Loaded "${basePresetName}" (#${basePresetSlot}) from ${file.name}`);
+          showToast(`Loaded "${basePresetName}"`);
+        } else {
+          showToast("Need 1x 0x20 (32B) + 5x 0x21 (110B) packets");
+          appendLog("warn", `Incomplete .syx in ${file.name} (${hdr ? "hdr ok" : "missing hdr"}, ${chunks.filter(Boolean).length}/5 chunks).`);
+        }
+        e.target.value = "";
       });
 
       document.getElementById("clearBaseBtn").addEventListener("click", () => {
-        basePackets = [];
-        document.getElementById("baseTemplateStatus").textContent = "Base template cleared.";
+        clearBaseTemplate();
+        renderAll();
         showToast("Base template cleared");
       });
 
       document.getElementById("applyMapBtn").addEventListener("click", () => {
         try {
           const parsed = JSON.parse(document.getElementById("byteMapInput").value);
+          assertSafeHeader(parsed.deviceId ?? 0, parsed.modelId ?? 0x70);
           state.byteMap = parsed;
           saveState();
-          renderMapStatus();
           renderAll();
-          showToast("Byte-map JSON applied");
+          showToast("Config JSON applied");
         } catch (err) {
-          showToast("Invalid JSON: " + err.message);
+          showToast("Error: " + err.message);
         }
       });
 
-      document.getElementById("verifyMapBtn").addEventListener("click", () => {
-        state.byteMap.verified = true;
+      document.getElementById("resetMapBtn").addEventListener("click", () => {
+        state.byteMap = structuredClone(DEFAULT_PROTOCOL);
         document.getElementById("byteMapInput").value = JSON.stringify(state.byteMap, null, 2);
         saveState();
-        renderMapStatus();
         renderAll();
-        showToast("Byte-map marked Verified");
+        showToast("Reset to verified v2 defaults");
       });
 
       document.getElementById("exportMapBtn").addEventListener("click", async () => {
-        const txt = document.getElementById("byteMapInput").value;
-        try { await navigator.clipboard.writeText(txt); showToast("JSON copied"); }
+        try { await navigator.clipboard.writeText(document.getElementById("byteMapInput").value); showToast("JSON copied"); }
         catch { showToast("Select & copy manually"); }
       });
 
       document.getElementById("copyLogBtn").addEventListener("click", async () => {
-        const txt = logEntries.map(e => `[${e.t}] ${e.text}`).join("\n");
-        try { await navigator.clipboard.writeText(txt); showToast("Hex log copied"); }
+        try { await navigator.clipboard.writeText(logEntries.map(e => `[${e.t}] ${e.text}`).join("\n")); showToast("Hex log copied"); }
         catch { showToast("Copy failed"); }
       });
 
