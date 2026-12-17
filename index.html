@@ -755,17 +755,61 @@
         { id: 5, name: "Minor 3", hint: "TC scale 5" }
       ];
 
-      /* Exact style names verified from oddeyez; unprinted indices show numeric IDs so nothing is misnamed */
+      /* Full 0-based style names from Play Acoustic User Manual (pp. 29–32) */
       const DEFAULT_STYLE_NAMES = {
-        harmony: ["High", "Higher", "Low", "Lower"],
-        double: ["1 Voice Tight", "1 Voice Loose", "2 Voices Tight", "2 Voices Loose"],
-        umod: ["Micromod Clone", "Micromod Wider", "Thicken", "Light Chorus"],
-        delay: ["Quarter", "Eighth", "Triplet", "Dotted 1/8th"],
-        reverb: ["Smooth Plate", "Reflection Plate", "Thin Plate", "Bright Plate"],
-        transducer: ["Megaphone", "Radio", "On The Phone", "Overdrive"],
-        hardtune: ["Pop", "Country Gliss", "Robot", "Correct Natural"]
+        harmony: [
+          "High", "Higher", "Low", "Lower", "Octave Up", "Octave Down",
+          "High & Low", "High & Higher", "High & Lower", "Higher & Lower",
+          "Higher & Low", "Lower & Low", "Oct Down & Up", "Oct Down & Higher",
+          "Oct Down & High", "Oct Down & Low", "Oct Down & Lower",
+          "Oct Up & Higher", "Oct Up & High", "Oct Up & Low", "Oct Up & Lower",
+          "+7 Semitones", "-5 Semitones", "+7 & -5 Semitones",
+          "+12 & +7 Semitones", "+12 & -5 Semitones", "-12 & +7 Semitones",
+          "-12 & -5 Semitones"
+        ],
+        double: [
+          "1 Voice Tight", "1 Voice Loose", "2 Voices Tight", "2 Voices Loose",
+          "Shout", "1 Voice Oct Up", "1 Voice Oct Down", "2 Voices Oct Up",
+          "2 Voices Oct Down", "Oct Up & Oct Down"
+        ],
+        umod: [
+          "Micromod Clone", "Micromod Wider", "Thicken", "Light Chorus",
+          "Medium Chorus", "Wide Chorus", "Mono Chorus", "Fast Rotor",
+          "Panner", "Flanger", "Flange Feedback", "Flange Negative",
+          "Mono Flange", "Soft Flange", "Tube", "Up Tube",
+          "Down Tube", "Down & Up Tube", "Rise and Fall", "Auto Wah",
+          "Underwater", "Cylon Mono", "Cylon Stereo", "Alien Voiceover"
+        ],
+        delay: [
+          "Quarter", "Eighth", "Triplet", "Dotted 1/8th", "Dotted 1/4th",
+          "1/4 Triplet", "Sixteenth", "Ping Pong 1", "Ping Pong 2",
+          "Ping Pong 3", "Multitap 1", "Multitap 2", "Multitap 3",
+          "Multitap 4", "Multitap 5", "Multitap 6", "Classic Slap",
+          "Set Time"
+        ],
+        reverb: [
+          "Smooth Plate", "Reflection Plate", "Thin Plate", "Bright Plate",
+          "Real Plate", "Real Plate Long", "Jazz Plate", "Quick Plate",
+          "Soft Hall", "Amsterdam Hall", "Broadway Hall", "Snappy Room",
+          "Library", "Dark Room", "Music Club", "Studio Room",
+          "Bouncy Room", "Cozy Corner", "Bright Chamber", "Wooden Chamber",
+          "St. Joseph Church", "Dome Chapel", "Hockey Arena", "Museum",
+          "Indoor Arena", "Warehouse", "Thin Spring", "Full Spring"
+        ],
+        transducer: [
+          "Megaphone", "Radio", "On The Phone", "Overdrive",
+          "Buzz Cut", "Stack", "Tweed", "Combo"
+        ],
+        hardtune: [
+          "Pop", "Country Gliss", "Robot", "Correct Natural",
+          "Correct Chromatic", "Drone", "Gender Bender"
+        ]
       };
-      const DEFAULT_DELAY_FILTERS = ["Digital", "Tape", "Analog", "Radio"];
+      const DEFAULT_DELAY_FILTERS = [
+        "Digital", "Tape", "Analog", "Radio", "Megaphone", "Cell Phone",
+        "Lo Fi", "Hi Cut 1", "Hi Cut 2", "Hi Cut 3",
+        "Low Cut 1", "Low Cut 2", "Low Cut 3"
+      ];
 
       const BLOCK_DEFS = [
         {
@@ -1084,14 +1128,29 @@
             BLOCK_DEFS.forEach(def => {
               if (parsed.blocks?.[def.id]) mergedBlocks[def.id] = { ...mergedBlocks[def.id], ...parsed.blocks[def.id] };
             });
+            const defaultProto = structuredClone(DEFAULT_PROTOCOL);
+            const mergedByteMap = parsed.byteMap?.blocks?.reverb?.control
+              ? { ...defaultProto, ...parsed.byteMap }
+              : defaultProto;
+            const mergedStyleNames = { ...defaultProto.styleNames };
+            if (parsed.byteMap?.styleNames) {
+              Object.keys(defaultProto.styleNames).forEach(k => {
+                const savedArr = parsed.byteMap.styleNames[k];
+                if (Array.isArray(savedArr)) {
+                  mergedStyleNames[k] = defaultProto.styleNames[k].map((defName, idx) => savedArr[idx] || defName);
+                }
+              });
+            }
+            mergedByteMap.styleNames = mergedStyleNames;
+            mergedByteMap.delayFilterNames = Array.isArray(parsed.byteMap?.delayFilterNames)
+              ? defaultProto.delayFilterNames.map((defName, idx) => parsed.byteMap.delayFilterNames[idx] || defName)
+              : defaultProto.delayFilterNames;
             return {
               ...fallback,
               ...parsed,
               scaleId: clamp(parseInt(parsed.scaleId, 10) || 0, 0, 5),
               blocks: mergedBlocks,
-              byteMap: parsed.byteMap?.blocks?.reverb?.control
-                ? { ...structuredClone(DEFAULT_PROTOCOL), ...parsed.byteMap }
-                : structuredClone(DEFAULT_PROTOCOL)
+              byteMap: mergedByteMap
             };
           }
           // One-time safe migration from v1 preferences (never keeps broken v1 byteMap)
