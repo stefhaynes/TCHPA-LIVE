@@ -375,13 +375,18 @@
     .pill-toggle { height: 42px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--border-hi); background: var(--surface-2); color: var(--text-dim); font-family: var(--font-mono); font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .pill-toggle.on { border-color: var(--cyan); background: var(--cyan); color: #052229; }
 
-    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 8px; }
+    .section-label { font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-dim); margin: 0 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .legend-inline { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; text-transform: none; color: var(--text-muted); display: inline-flex; align-items: center; gap: 8px; }
+    .legend-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 3px; vertical-align: middle; }
+    .legend-dot.full { background: var(--cyan); }
+    .legend-dot.partial { background: var(--amber); }
 
-    .style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .style-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
     .style-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .style-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
     .style-btn {
+      position: relative;
       min-height: 46px;
       padding: 8px;
       border-radius: 12px;
@@ -400,6 +405,50 @@
     .style-btn:active { transform: scale(0.96); }
     .style-btn.active { border-color: var(--cyan); background: var(--cyan-dim); color: var(--cyan); }
     .style-btn.amber.active { border-color: var(--amber); background: var(--amber-dim); color: var(--amber); }
+    .style-btn .preset-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 6px var(--cyan-glow);
+    }
+    .style-btn .preset-dot.partial {
+      background: var(--amber);
+      box-shadow: none;
+    }
+
+    /* ===== Style Preset Capture Bar ===== */
+    .preset-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+    .preset-bar-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .preset-btn {
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .preset-btn:active { transform: scale(0.96); }
+    .preset-btn:disabled { opacity: 0.45; cursor: default; }
+    .preset-btn.grab { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
+    .preset-btn.clear { border-color: rgba(239, 68, 68, 0.45); color: #FCA5A5; background: var(--red-dim); }
+    .preset-status { font-size: 11px; color: var(--text-dim); margin-top: 7px; line-height: 1.38; }
+    .preset-status strong { color: var(--text); font-weight: 700; }
 
     .param-group { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; }
     .param-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -710,7 +759,7 @@
         <button id="protectBanksToggle" class="pill-toggle on">ON</button>
       </div>
 
-      <div class="section-label">Protocol Config & Custom Style Labels (JSON)</div>
+      <div class="section-label">Protocol Config, Labels &amp; Style Presets (JSON)</div>
       <div class="param-group">
         <textarea id="byteMapInput" class="json-area" spellcheck="false"></textarea>
         <div class="btn-row" style="margin-top:8px;">
@@ -719,6 +768,7 @@
           <button id="exportMapBtn" class="btn-secondary">Copy JSON</button>
         </div>
         <p class="hint-text">
+          All captured 1:1 style defaults (<span class="mono">stylePresets</span>) and hidden byte indices (<span class="mono">styleRawIndices</span>) live inside this JSON.<br/>
           Verified via <a href="https://oddeyez.se/resources.html" target="_blank" rel="noopener">oddeyez.se</a> &amp; Slot #13 capture.
           Checksum: <span class="mono">sum(bytes 8..107) &amp; 0x7F</span> at byte <span class="mono">108</span>.<br/>
           Never set <span class="mono">modelId</span> to <span class="mono">96</span> (<span class="mono">0x60</span> bootloader!).
@@ -810,6 +860,14 @@
         "Lo Fi", "Hi Cut 1", "Hi Cut 2", "Hi Cut 3",
         "Low Cut 1", "Low Cut 2", "Low Cut 3"
       ];
+
+      /* Pre-seeded partial defaults (replace via Grab Stored or Save Values) */
+      const DEFAULT_STYLE_PRESETS = {
+        transducer: {
+          "0": { drive: 0, filter: 59 },   // Megaphone
+          "2": { drive: 40, filter: 0 }    // On The Phone
+        }
+      };
 
       const BLOCK_DEFS = [
         {
@@ -958,7 +1016,9 @@
           }
         },
         styleNames: DEFAULT_STYLE_NAMES,
-        delayFilterNames: DEFAULT_DELAY_FILTERS
+        delayFilterNames: DEFAULT_DELAY_FILTERS,
+        stylePresets: DEFAULT_STYLE_PRESETS,
+        styleRawIndices: {}
       };
 
       const STARTER_COMBOS = [
@@ -1030,7 +1090,7 @@
         return out;
       }
 
-      /* ===== 28-bit Signed Codec & Checksum ===== */
+      /* ===== 28-bit Signed Codec, Checksum & Param Indexing ===== */
       function decodeInt28(pkt, offset) {
         const val = ((pkt[offset] & 0x7F) << 21) |
                     ((pkt[offset + 1] & 0x7F) << 14) |
@@ -1046,6 +1106,28 @@
         pkt[offset + 1] = (u >>> 14) & 0x7F;
         pkt[offset + 2] = (u >>> 7) & 0x7F;
         pkt[offset + 3] = u & 0x7F;
+      }
+
+      function specToParamIdx(spec) {
+        if (!spec || typeof spec.packet !== "number" || typeof spec.offset !== "number") return -1;
+        if (spec.packet < 0 || spec.packet > 4 || spec.offset < 8 || spec.offset > 104 || (spec.offset - 8) % 4 !== 0) return -1;
+        return spec.packet * 25 + (spec.offset - 8) / 4;
+      }
+
+      function getMappedParamIndices(m) {
+        const set = new Set();
+        const add = spec => {
+          const idx = specToParamIdx(spec);
+          if (idx >= 0) set.add(idx);
+        };
+        add(m.key);
+        add(m.scale);
+        if (m.blocks && typeof m.blocks === "object") {
+          Object.values(m.blocks).forEach(bm => {
+            if (bm && typeof bm === "object") Object.values(bm).forEach(add);
+          });
+        }
+        return set;
       }
 
       function calcDataChecksum(pkt) {
@@ -1083,6 +1165,66 @@
         return str.trim();
       }
 
+      /* ===== Style Preset Helpers (1:1 Mirroring) ===== */
+      function getStylePresetStats(def, styleId) {
+        const entry = state.byteMap.stylePresets?.[def.id]?.[String(styleId)];
+        if (!entry || typeof entry !== "object") {
+          return { visibleCount: 0, total: def.params.length, hiddenCount: 0, hasAny: false, isFull: false, isPartial: false, entry: null };
+        }
+        const visibleCount = def.params.filter(p => typeof entry[p.key] === "number" && !Number.isNaN(entry[p.key])).length;
+        const hiddenCount = (entry._raw && typeof entry._raw === "object") ? Object.keys(entry._raw).length : 0;
+        const isFull = visibleCount === def.params.length;
+        const isPartial = visibleCount > 0 && !isFull;
+        return { visibleCount, total: def.params.length, hiddenCount, hasAny: visibleCount > 0 || hiddenCount > 0, isFull, isPartial, entry };
+      }
+
+      function applyStylePreset(def, blk, styleId) {
+        const entry = state.byteMap.stylePresets?.[def.id]?.[String(styleId)];
+        if (!entry || typeof entry !== "object") return { count: 0 };
+        let count = 0;
+        def.params.forEach(p => {
+          const raw = entry[p.key];
+          if (typeof raw !== "number" || Number.isNaN(raw)) return;
+          if (p.min !== undefined && p.max !== undefined) blk[p.key] = clamp(Math.round(raw), p.min, p.max);
+          else if (p.count !== undefined) blk[p.key] = clamp(Math.round(raw), 0, p.count - 1);
+          else blk[p.key] = raw;
+          count++;
+        });
+        return { count };
+      }
+
+      function saveManualStylePreset(blockId) {
+        const def = BLOCK_DEFS.find(d => d.id === blockId);
+        if (!def) return;
+        const blk = state.blocks[blockId];
+        const key = String(blk.styleId);
+        if (!state.byteMap.stylePresets) state.byteMap.stylePresets = {};
+        if (!state.byteMap.stylePresets[blockId]) state.byteMap.stylePresets[blockId] = {};
+        const prev = state.byteMap.stylePresets[blockId][key];
+        const entry = {};
+        def.params.forEach(p => { entry[p.key] = blk[p.key]; });
+        if (prev?._raw && typeof prev._raw === "object" && Object.keys(prev._raw).length) {
+          entry._raw = structuredClone(prev._raw);
+        }
+        state.byteMap.stylePresets[blockId][key] = entry;
+        saveState();
+        haptic(14);
+        renderFxSheet();
+        showToast(`Saved "${getStyleLabel(blockId, blk.styleId)}" defaults`);
+      }
+
+      function clearStylePreset(blockId) {
+        const blk = state.blocks[blockId];
+        const key = String(blk.styleId);
+        if (state.byteMap.stylePresets?.[blockId]?.[key]) {
+          delete state.byteMap.stylePresets[blockId][key];
+          saveState();
+          haptic(10);
+          renderFxSheet();
+          showToast(`Cleared "${getStyleLabel(blockId, blk.styleId)}" defaults`);
+        }
+      }
+
       /* ===== App State & Persistence ===== */
       let state = loadState();
       let baseHeader = null;             // Uint8Array(32) — 0x20 packet
@@ -1101,6 +1243,7 @@
       let toastTimer = null;
       let logEntries = [];
       let isSending = false;
+      let isGrabbing = false;
       let ackWaiter = null;
       let readSession = null;
 
@@ -1145,6 +1288,25 @@
             mergedByteMap.delayFilterNames = Array.isArray(parsed.byteMap?.delayFilterNames)
               ? defaultProto.delayFilterNames.map((defName, idx) => parsed.byteMap.delayFilterNames[idx] || defName)
               : defaultProto.delayFilterNames;
+
+            const mergedStylePresets = structuredClone(defaultProto.stylePresets);
+            if (parsed.byteMap?.stylePresets && typeof parsed.byteMap.stylePresets === "object") {
+              Object.keys(parsed.byteMap.stylePresets).forEach(blkId => {
+                const savedBlk = parsed.byteMap.stylePresets[blkId];
+                if (!savedBlk || typeof savedBlk !== "object") return;
+                mergedStylePresets[blkId] = mergedStylePresets[blkId] || {};
+                Object.keys(savedBlk).forEach(sId => {
+                  if (savedBlk[sId] && typeof savedBlk[sId] === "object") {
+                    mergedStylePresets[blkId][sId] = structuredClone(savedBlk[sId]);
+                  }
+                });
+              });
+            }
+            mergedByteMap.stylePresets = mergedStylePresets;
+            mergedByteMap.styleRawIndices = (parsed.byteMap?.styleRawIndices && typeof parsed.byteMap.styleRawIndices === "object")
+              ? structuredClone(parsed.byteMap.styleRawIndices)
+              : {};
+
             return {
               ...fallback,
               ...parsed,
@@ -1234,7 +1396,7 @@
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
       }
 
       function timeStamp() {
@@ -1248,7 +1410,7 @@
       function appendLog(type, text) {
         const cls = type === "tx" ? "log-tx" : type === "rx" ? "log-rx" : type === "warn" ? "log-warn" : "";
         logEntries.push({ t: timeStamp(), cls, text });
-        if (logEntries.length > 100) logEntries.shift();
+        if (logEntries.length > 120) logEntries.shift();
         const box = document.getElementById("hexLog");
         box.innerHTML = logEntries.map(e => `<div class="${e.cls}">[${e.t}] ${escapeHtml(e.text)}</div>`).join("");
         box.scrollTop = box.scrollHeight;
@@ -1566,6 +1728,8 @@
         const def = BLOCK_DEFS.find(d => d.id === editingBlockId);
         if (!def) return;
         const blk = state.blocks[def.id];
+        const stats = getStylePresetStats(def, blk.styleId);
+        const curStyleLbl = getStyleLabel(def.id, blk.styleId);
 
         document.getElementById("fxSheetTitle").textContent = def.name;
         const tog = document.getElementById("fxSheetToggle");
@@ -1576,12 +1740,46 @@
           : "Control Mode: Off (will enable locked to HIT)";
 
         const body = document.getElementById("fxSheetBody");
-        let html = `<div class="section-label">${def.name} Style (0–${def.styleCount - 1})</div><div class="style-grid cols-3">`;
+        let html = `
+          <div class="section-label">
+            <span>${def.name} Style (0–${def.styleCount - 1})</span>
+            <span class="legend-inline">
+              <span><span class="legend-dot full"></span>Saved</span>
+              <span><span class="legend-dot partial"></span>Partial</span>
+            </span>
+          </div>
+          <div class="style-grid cols-3">`;
         for (let i = 0; i < def.styleCount; i++) {
           const lbl = getStyleLabel(def.id, i);
-          html += `<button class="style-btn ${blk.styleId === i ? 'active' : ''}" data-style-id="${i}">${escapeHtml(lbl)}</button>`;
+          const sStats = getStylePresetStats(def, i);
+          const dot = sStats.isFull
+            ? `<span class="preset-dot" title="Saved 1:1 defaults"></span>`
+            : sStats.isPartial
+              ? `<span class="preset-dot partial" title="Partial defaults"></span>`
+              : "";
+          html += `<button class="style-btn ${blk.styleId === i ? 'active' : ''}" data-style-id="${i}">${escapeHtml(lbl)}${dot}</button>`;
         }
         html += `</div>`;
+
+        const hiddenTxt = stats.hiddenCount ? ` · ${stats.hiddenCount} hidden byte${stats.hiddenCount === 1 ? "" : "s"}` : "";
+        const statusMsg = stats.isFull
+          ? `<strong>${escapeHtml(curStyleLbl)}:</strong> All ${stats.total} params saved${hiddenTxt}`
+          : stats.isPartial
+            ? `<strong>${escapeHtml(curStyleLbl)}:</strong> ${stats.visibleCount}/${stats.total} params saved (partial)${hiddenTxt}`
+            : `<strong>${escapeHtml(curStyleLbl)}:</strong> No saved defaults yet${hiddenTxt}`;
+
+        html += `
+          <div class="preset-bar">
+            <div class="preset-bar-row">
+              <button id="grabStyleBtn" class="preset-btn grab" ${isGrabbing ? "disabled" : ""}>${isGrabbing ? "Reading…" : `Grab Stored (#${state.slot})`}</button>
+              <button id="saveStylePresetBtn" class="preset-btn">Save Values</button>
+              ${stats.hasAny ? `<button id="clearStylePresetBtn" class="preset-btn clear">Clear</button>` : ""}
+            </div>
+            <div class="preset-status">
+              ${statusMsg}<br/>
+              <span style="color:var(--text-muted);">On pedal: pick style → press <strong>Store</strong> twice on #${state.slot} → tap Grab Stored.</span>
+            </div>
+          </div>`;
 
         html += `<div class="section-label">Parameters</div>`;
         def.params.forEach(p => {
@@ -1626,14 +1824,27 @@
 
         body.querySelectorAll("[data-style-id]").forEach(btn => {
           btn.addEventListener("click", () => {
-            blk.styleId = Number(btn.dataset.styleId);
+            const newStyleId = Number(btn.dataset.styleId);
+            blk.styleId = newStyleId;
+            const applied = applyStylePreset(def, blk, newStyleId);
             haptic(10);
             markDirty();
             renderFxSheet();
             renderFxGrid();
             renderBottomBar();
+            if (applied.count > 0) {
+              const sLbl = getStyleLabel(def.id, newStyleId);
+              showToast(applied.count === def.params.length
+                ? `Applied "${sLbl}" defaults`
+                : `Applied "${sLbl}" defaults (${applied.count}/${def.params.length})`);
+            }
           });
         });
+
+        body.querySelector("#grabStyleBtn")?.addEventListener("click", () => grabStyleFromPedal(def.id));
+        body.querySelector("#saveStylePresetBtn")?.addEventListener("click", () => saveManualStylePreset(def.id));
+        body.querySelector("#clearStylePresetBtn")?.addEventListener("click", () => clearStylePreset(def.id));
+
         body.querySelectorAll("[data-range]").forEach(inp => {
           inp.addEventListener("input", () => {
             const key = inp.dataset.range;
@@ -1912,39 +2123,184 @@
         return new Uint8Array([0xF0, 0x00, 0x01, 0x38, m.deviceId & 0x7F, m.modelId & 0x7F, 0x57, 0x00, end ? 0x01 : 0x00, 0xF7]);
       }
 
-      async function readSlotFromPedal() {
-        const pkt = buildReadSlotPacket(state.slot);
-        if (!midiOut) {
-          appendLog("tx", `DEMO READ SLOT #${state.slot}: ${toHex(pkt)}`);
-          showToast("Connect USB first to read from pedal");
-          return;
+      async function requestSlotReadPackets(slot) {
+        if (readSession || isSending) {
+          showToast("MIDI busy — try again");
+          return null;
         }
+        const pkt = buildReadSlotPacket(slot);
         let timer;
         const staging = { header: null, data: [null, null, null, null, null] };
         const complete = new Promise(resolve => {
           staging.resolve = () => { clearTimeout(timer); resolve(true); };
-          timer = setTimeout(() => { resolve(false); }, 2000);
+          timer = setTimeout(() => resolve(false), 2000);
         });
         readSession = staging;
-        appendLog("tx", `READ SLOT #${state.slot}: ${toHex(pkt)}`);
+        appendLog("tx", `READ SLOT #${slot}: ${toHex(pkt)}`);
         try {
           midiOut.send(pkt);
           const ok = await complete;
           readSession = null;
-          if (ok) {
-            applyBaseToUi(staging.header, staging.data);
-            showToast(`Loaded #${basePresetSlot} "${basePresetName}"`);
-            appendLog("rx", `Synced #${basePresetSlot} "${basePresetName}" (6/6 packets OK)`);
-            haptic(20);
-          } else {
+          if (!ok) {
             const got = (staging.header ? "hdr" : "no-hdr") + " + " + staging.data.filter(Boolean).length + "/5 chunks";
-            appendLog("warn", `Read timeout (${got}). Base template unchanged.`);
-            showToast("Read timed out — check USB");
+            appendLog("warn", `Read timeout (${got}).`);
+            return null;
           }
+          return { header: staging.header, data: staging.data };
         } catch (err) {
+          clearTimeout(timer);
           readSession = null;
           appendLog("warn", `Read failed: ${err.message}`);
-          showToast("Read failed — check USB");
+          return null;
+        }
+      }
+
+      async function readSlotFromPedal() {
+        if (!midiOut) {
+          const pkt = buildReadSlotPacket(state.slot);
+          appendLog("tx", `DEMO READ SLOT #${state.slot}: ${toHex(pkt)}`);
+          showToast("Connect USB first to read from pedal");
+          return;
+        }
+        const res = await requestSlotReadPackets(state.slot);
+        if (res) {
+          applyBaseToUi(res.header, res.data);
+          showToast(`Loaded #${basePresetSlot} "${basePresetName}"`);
+          appendLog("rx", `Synced #${basePresetSlot} "${basePresetName}" (6/6 packets OK)`);
+          haptic(20);
+        } else {
+          appendLog("warn", "Base template unchanged.");
+          showToast("Read timed out — check USB");
+        }
+      }
+
+      async function grabStyleFromPedal(blockId) {
+        const def = BLOCK_DEFS.find(d => d.id === blockId);
+        if (!def || isGrabbing) return;
+        if (!midiOut) {
+          showToast("Connect USB first — or use Save Values");
+          appendLog("warn", `Grab Stored (${def.name}): no USB MIDI output connected.`);
+          return;
+        }
+        isGrabbing = true;
+        renderFxSheet();
+        try {
+          const res = await requestSlotReadPackets(state.slot);
+          if (!res) {
+            showToast("Read timed out — check USB");
+            return;
+          }
+          const m = state.byteMap;
+          const bm = m.blocks[def.id];
+          if (!bm) return;
+
+          const mappedSet = getMappedParamIndices(m);
+          const readStyleId = clamp(decodeInt28(res.data[bm.style.packet], bm.style.offset), 0, def.styleCount - 1);
+          const styleKey = String(readStyleId);
+          const styleLbl = getStyleLabel(def.id, readStyleId);
+
+          const captured = {};
+          const outOfBounds = [];
+          def.params.forEach(p => {
+            const spec = bm[p.key];
+            if (!spec) return;
+            const raw = decodeInt28(res.data[spec.packet], spec.offset);
+            if (p.min !== undefined && p.max !== undefined) {
+              if (raw < p.min || raw > p.max) outOfBounds.push(`${p.key}=${raw} (UI ${p.min}..${p.max})`);
+              captured[p.key] = clamp(raw, p.min, p.max);
+            } else if (p.count !== undefined) {
+              if (raw < 0 || raw >= p.count) outOfBounds.push(`${p.key}=${raw} (UI 0..${p.count - 1})`);
+              captured[p.key] = clamp(raw, 0, p.count - 1);
+            } else {
+              captured[p.key] = raw;
+            }
+          });
+
+          if (!m.stylePresets) m.stylePresets = {};
+          if (!m.stylePresets[def.id]) m.stylePresets[def.id] = {};
+          if (!m.styleRawIndices) m.styleRawIndices = {};
+
+          const trackedSet = new Set(Array.isArray(m.styleRawIndices[def.id]) ? m.styleRawIndices[def.id] : []);
+          const prevSlotMatches = hasValidBase() && basePresetSlot === state.slot;
+          const prevStyleId = prevSlotMatches
+            ? clamp(decodeInt28(baseData[bm.style.packet], bm.style.offset), 0, def.styleCount - 1)
+            : null;
+          let newlyDiscovered = 0;
+
+          if (prevSlotMatches) {
+            const prevPreset = m.stylePresets[def.id][String(prevStyleId)];
+            const diffFound = [];
+            for (let pIdx = 0; pIdx < 125; pIdx++) {
+              if (mappedSet.has(pIdx)) continue;
+              const pktIdx = Math.floor(pIdx / 25);
+              const off = 8 + 4 * (pIdx % 25);
+              const oldVal = decodeInt28(baseData[pktIdx], off);
+              const newVal = decodeInt28(res.data[pktIdx], off);
+              if (oldVal !== newVal) {
+                diffFound.push({ pIdx, oldVal, newVal });
+                if (!trackedSet.has(pIdx)) {
+                  trackedSet.add(pIdx);
+                  newlyDiscovered++;
+                }
+                if (prevStyleId !== readStyleId && prevPreset && typeof prevPreset === "object") {
+                  prevPreset._raw = prevPreset._raw || {};
+                  prevPreset._raw[String(pIdx)] = oldVal;
+                }
+              }
+            }
+            if (diffFound.length) {
+              m.styleRawIndices[def.id] = Array.from(trackedSet).sort((a, b) => a - b);
+              appendLog("rx", `Hidden diff (${def.id}): ${diffFound.map(d => `p${d.pIdx}:${d.oldVal}→${d.newVal}`).join(", ")}`);
+            }
+          }
+
+          const existing = m.stylePresets[def.id][styleKey];
+          const rawMap = (existing?._raw && typeof existing._raw === "object") ? { ...existing._raw } : {};
+          trackedSet.forEach(pIdx => {
+            if (mappedSet.has(pIdx)) return;
+            const pktIdx = Math.floor(pIdx / 25);
+            const off = 8 + 4 * (pIdx % 25);
+            rawMap[String(pIdx)] = decodeInt28(res.data[pktIdx], off);
+          });
+          if (Object.keys(rawMap).length) captured._raw = rawMap;
+
+          const sameAsExisting = !!existing
+            && def.params.every(p => existing[p.key] === captured[p.key])
+            && Object.keys(rawMap).every(rk => existing._raw?.[rk] === rawMap[rk]);
+
+          m.stylePresets[def.id][styleKey] = captured;
+
+          // Update base cache to latest stored slot (without clobbering UI state on other blocks)
+          baseHeader = new Uint8Array(res.header);
+          baseData = res.data.map(c => new Uint8Array(c));
+          basePresetName = extractPresetName(baseHeader);
+          basePresetSlot = (baseHeader[7] << 7) | baseHeader[8];
+          saveBaseTemplate();
+
+          // Sync only this block's style + params to the UI (do NOT call markDirty so Auto-Send won't fire)
+          const blk = state.blocks[def.id];
+          blk.styleId = readStyleId;
+          def.params.forEach(p => { if (captured[p.key] !== undefined) blk[p.key] = captured[p.key]; });
+          saveState();
+          renderAll();
+
+          if (outOfBounds.length) {
+            appendLog("warn", `${def.name} "${styleLbl}" out-of-range raw value(s): ${outOfBounds.join(", ")}`);
+          }
+          const hiddenNote = newlyDiscovered
+            ? ` (+${newlyDiscovered} hidden byte${newlyDiscovered === 1 ? "" : "s"})`
+            : (captured._raw ? ` (${Object.keys(captured._raw).length} hidden)` : "");
+          if (prevSlotMatches && prevStyleId === readStyleId && sameAsExisting && !newlyDiscovered) {
+            appendLog("warn", `Pedal #${state.slot} still stores ${def.name} "${styleLbl}" — press Store twice on the pedal first.`);
+            showToast(`#${state.slot} still stores "${styleLbl}" — Store first?`);
+          } else {
+            appendLog("rx", `Grabbed ${def.name} "${styleLbl}" from #${state.slot}${hiddenNote}`);
+            showToast(`Grabbed "${styleLbl}"${hiddenNote}`);
+            haptic(20);
+          }
+        } finally {
+          isGrabbing = false;
+          if (activeSheetId === "fxSheet" && editingBlockId === blockId) renderFxSheet();
         }
       }
 
@@ -1971,18 +2327,29 @@
 
         const chunks = baseData.map(c => new Uint8Array(c));
         const ctrlVals = m.controlModeValues || { off: 0, on: 1, hit: 2 };
+        const mappedSet = getMappedParamIndices(m);
 
         // Key & Scale
         encodeInt28(chunks[m.key.packet], m.key.offset, state.keyAuto ? 0 : NOTES.indexOf(state.note) + 1);
         encodeInt28(chunks[m.scale.packet], m.scale.offset, clamp(state.scaleId, 0, 5));
 
-        // Vocal FX blocks (enabled ALWAYS locked to HIT = 2)
+        // Vocal FX blocks (hidden _raw written BEFORE visible params so UI tweaks always win; enabled locked to HIT = 2)
         BLOCK_DEFS.forEach(def => {
           const bm = m.blocks[def.id];
           const blk = state.blocks[def.id];
           if (!bm) return;
+          const styleId = clamp(blk.styleId, 0, def.styleCount - 1);
+          const presetRaw = m.stylePresets?.[def.id]?.[String(styleId)]?._raw;
+          if (presetRaw && typeof presetRaw === "object") {
+            Object.entries(presetRaw).forEach(([pIdxStr, rawVal]) => {
+              const pIdx = Number(pIdxStr);
+              if (Number.isInteger(pIdx) && pIdx >= 0 && pIdx < 125 && !mappedSet.has(pIdx)) {
+                encodeInt28(chunks[Math.floor(pIdx / 25)], 8 + 4 * (pIdx % 25), rawVal);
+              }
+            });
+          }
           encodeInt28(chunks[bm.control.packet], bm.control.offset, blk.enabled ? ctrlVals.hit : ctrlVals.off);
-          encodeInt28(chunks[bm.style.packet], bm.style.offset, clamp(blk.styleId, 0, def.styleCount - 1));
+          encodeInt28(chunks[bm.style.packet], bm.style.offset, styleId);
           def.params.forEach(p => {
             const spec = bm[p.key];
             if (spec) encodeInt28(chunks[spec.packet], spec.offset, blk[p.key]);
@@ -2182,6 +2549,8 @@
         try {
           const parsed = JSON.parse(document.getElementById("byteMapInput").value);
           assertSafeHeader(parsed.deviceId ?? 0, parsed.modelId ?? 0x70);
+          if (!parsed.stylePresets || typeof parsed.stylePresets !== "object") parsed.stylePresets = {};
+          if (!parsed.styleRawIndices || typeof parsed.styleRawIndices !== "object") parsed.styleRawIndices = {};
           state.byteMap = parsed;
           saveState();
           renderAll();
