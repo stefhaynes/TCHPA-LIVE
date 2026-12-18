@@ -864,8 +864,126 @@
       /* Pre-seeded partial defaults (replace via Grab Stored or Save Values) */
       const DEFAULT_STYLE_PRESETS = {
         transducer: {
-          "0": { drive: 0, filter: 59 },   // Megaphone
-          "2": { drive: 40, filter: 0 }    // On The Phone
+          "0": { routing: 0, drive: 0, gain: -2, filter: 59, gate: -50 },
+          "1": { routing: 0, drive: 30, gain: -4, filter: 59, gate: -50 },
+          "2": { routing: 0, drive: 40, gain: 8, filter: 0, gate: -50 },
+          "3": { routing: 0, drive: 50, gain: -4, filter: 100, gate: -50 },
+          "4": { routing: 0, drive: 50, gain: -7, filter: 100, gate: -50 },
+          "5": { routing: 0, drive: 35, gain: -4, filter: 74, gate: -50 },
+          "6": { routing: 0, drive: 20, gain: -9, filter: 59, gate: -50 },
+          "7": { routing: 0, drive: 0, gain: -9, filter: 98, gate: -50 }
+        },
+        harmony: {
+          "0": { level: -6, humanize: 0, portamento: 0 },
+          "1": { level: -6, humanize: 0, portamento: 0 },
+          "2": { level: -6, humanize: 0, portamento: 0 },
+          "3": { level: -6, humanize: 0, portamento: 0 },
+          "4": { level: 0, humanize: 0, portamento: 0 },
+          "5": { level: 0, humanize: 0, portamento: 0 },
+          "6": { level: -6, humanize: 0, portamento: 0 },
+          "7": { level: -6, humanize: 0, portamento: 0 },
+          "8": { level: -6, humanize: 0, portamento: 0 },
+          "22": { level: 0, humanize: 0, portamento: 0 },
+          "23": { level: 0, humanize: 0, portamento: 0 },
+          "24": { level: 0, humanize: 0, portamento: 0 },
+          "25": { level: 0, humanize: 0, portamento: 0 },
+          "26": { level: 0, humanize: 0, portamento: 0 }
+        },
+        delay: {
+          "0": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "1": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "2": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "3": { level: -6, feedback: 20, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "4": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "5": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "6": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "7": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "8": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "9": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "10": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "11": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "12": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "13": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "14": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "15": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } },
+          "16": { level: -24, feedback: 50, tempo: 120, filter: 2, _raw: { "44": 110, "46": 110 } }
+        },
+        reverb: {
+          "0": { level: 0, decay: 137 },
+          "1": { level: 0, decay: 119 },
+          "2": { level: 0, decay: 110 },
+          "3": { level: 0, decay: 129 },
+          "4": { level: 0, decay: 115 },
+          "5": { level: 0, decay: 126 },
+          "6": { level: 0, decay: 115 },
+          "7": { level: 0, decay: 111 },
+          "8": { level: 0, decay: 126 },
+          "9": { level: 0, decay: 117 },
+          "10": { level: 0, decay: 116 },
+          "11": { level: 0, decay: 102 },
+          "12": { level: 0, decay: 77 },
+          "13": { level: 0, decay: 90 },
+          "14": { level: 0, decay: 106 },
+          "15": { level: 0, decay: 94 },
+          "16": { level: 0, decay: 91 },
+          "17": { level: 0, decay: 16 },
+          "18": { level: 0, decay: 132 },
+          "19": { level: 0, decay: 118 },
+          "20": { level: 0, decay: 132 },
+          "21": { level: 0, decay: 118 },
+          "22": { level: 0, decay: 150 },
+          "23": { level: 0, decay: 130 },
+          "24": { level: 0, decay: 137 },
+          "25": { level: 0, decay: 106 },
+          "26": { level: 0, decay: 137 },
+          "27": { level: 0, decay: 160 }
+        },
+        double: {
+          "0": { level: -6 },
+          "1": { level: -6 },
+          "2": { level: -6 },
+          "3": { level: -6 },
+          "4": { level: -6 },
+          "5": { level: -6 },
+          "6": { level: 0 },
+          "7": { level: -6 },
+          "8": { level: 0 },
+          "9": { level: 0 }
+        },
+        umod: {
+          "0": { level: -8, speed: 5 },
+          "1": { level: -8, speed: 15 },
+          "2": { level: -8, speed: 5 },
+          "3": { level: -8, speed: 65 },
+          "4": { level: -8, speed: 46 },
+          "5": { level: -8, speed: 190 },
+          "6": { level: -8, speed: 65 },
+          "7": { level: -8, speed: 714 },
+          "8": { level: -8, speed: 605 },
+          "9": { level: -8, speed: 37 },
+          "10": { level: -8, speed: 37 },
+          "11": { level: -8, speed: 37 },
+          "12": { level: -8, speed: 37 },
+          "13": { level: -8, speed: 90 },
+          "14": { level: -8, speed: 5 },
+          "15": { level: -8, speed: 5 },
+          "16": { level: -8, speed: 5 },
+          "17": { level: -8, speed: 5 },
+          "18": { level: -8, speed: 39 },
+          "19": { level: -8, speed: 600 },
+          "20": { level: -8, speed: 15 },
+          "21": { level: -8, speed: 5 },
+          "22": { level: -8, speed: 5 },
+          "23": { level: -8, speed: 800 }
+        },
+        hardtune: {
+          "0": { shift: 0, gender: 0 },
+          "1": { shift: 0, gender: 0 },
+          "2": { shift: 0, gender: 0 },
+          "3": { shift: 0, gender: 0 },
+          "4": { shift: 0, gender: 0 },
+          "5": { shift: 0, gender: 0 },
+          "6": { shift: 0, gender: 0 }
         }
       };
 
@@ -1018,7 +1136,9 @@
         styleNames: DEFAULT_STYLE_NAMES,
         delayFilterNames: DEFAULT_DELAY_FILTERS,
         stylePresets: DEFAULT_STYLE_PRESETS,
-        styleRawIndices: {}
+        styleRawIndices: {
+          delay: [44, 46]
+        }
       };
 
       const STARTER_COMBOS = [
@@ -1314,9 +1434,18 @@
               });
             }
             mergedByteMap.stylePresets = mergedStylePresets;
-            mergedByteMap.styleRawIndices = (parsed.byteMap?.styleRawIndices && typeof parsed.byteMap.styleRawIndices === "object")
-              ? structuredClone(parsed.byteMap.styleRawIndices)
-              : {};
+            const mergedStyleRawIndices = structuredClone(defaultProto.styleRawIndices || {});
+            if (parsed.byteMap?.styleRawIndices && typeof parsed.byteMap.styleRawIndices === "object") {
+              Object.keys(parsed.byteMap.styleRawIndices).forEach(blkId => {
+                const savedArr = parsed.byteMap.styleRawIndices[blkId];
+                if (!Array.isArray(savedArr)) return;
+                const combined = new Set([...(mergedStyleRawIndices[blkId] || []), ...savedArr]);
+                mergedStyleRawIndices[blkId] = Array.from(combined)
+                  .filter(n => Number.isInteger(n) && n >= 0 && n < 125)
+                  .sort((a, b) => a - b);
+              });
+            }
+            mergedByteMap.styleRawIndices = mergedStyleRawIndices;
 
             return {
               ...fallback,
